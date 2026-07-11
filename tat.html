@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>TAT Practice</title>
+
+<style>
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+body{
+
+    font-family:Arial,sans-serif;
+
+    background:#111;
+
+    color:white;
+
+    overflow-x:hidden;
+
+    overflow-y:auto;
+
+}
+#instructionScreen{
+
+    background:#f5f5f0;
+
+    color:#222;
+
+    overflow-y:auto;
+
+}
+
+.screen{
+
+    display:none;
+
+    width:100%;
+
+    min-height:100vh;
+
+}
+
+.screen.active{
+
+    display:flex;
+
+}
+
+.center-screen{
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:20px;
+
+}
+.instruction-list{
+
+    max-width:800px;
+
+    margin:35px auto;
+
+    padding-left:40px;
+
+    text-align:left;
+
+    line-height:2.2;
+
+    font-size:1.1rem;
+
+}
+
+.instruction-list li{
+
+    margin-bottom:18px;
+
+    padding-left:10px;
+
+}
+
+.instructions-box{
+
+    max-width:1000px;
+
+    background:white;
+
+    padding:60px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 6px 20px
+    rgba(0,0,0,.15);
+
+}
+
+.instructions-box h1{
+
+    color:#556B2F;
+
+    margin-bottom:40px;
+
+    text-align:center;
+
+    font-size:3rem;
+
+}
+
+.instructions-box p{
+
+    line-height:2;
+
+    margin-bottom:15px;
+
+}
+
+.btn{
+
+    margin-top:30px;
+
+    padding:14px 35px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#556B2F;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+}
+
+.btn:hover{
+
+    opacity:.9;
+
+}
+
+#countdownScreen{
+
+    background:#111;
+
+}
+
+#countdownNumber{
+
+    font-size:8rem;
+
+    font-weight:bold;
+
+}
+
+#testScreen{
+
+    flex-direction:column;
+
+    background:#111;
+
+}
+
+.top-bar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 30px;
+
+}
+
+.story-label{
+
+    font-size:1.3rem;
+
+    font-weight:bold;
+
+}
+
+.end-btn{
+
+    background:#c62828;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 20px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+.content-area{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+    width:100%;
+
+}
+
+#tatImage{
+
+    width:100%;
+
+    height:70vh;
+
+    object-fit:contain;
+
+    display:block;
+
+    border-radius:10px;
+
+}
+
+#writingScreen{
+
+    background:white;
+
+    color:black;
+
+    flex-direction:column;
+
+}
+
+.write-box{
+
+    text-align:center;
+
+}
+
+.write-box h1{
+
+    font-size:3rem;
+
+    margin-bottom:20px;
+
+}
+
+.write-box h2{
+
+    color:#556B2F;
+
+}
+
+#blankSlide{
+
+    font-size:5rem;
+
+    font-weight:bold;
+
+}
+
+#completionScreen{
+
+    background:#f5f5f0;
+
+    color:#222;
+
+}
+
+.complete-box{
+
+    background:white;
+
+    padding:50px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 6px 20px
+    rgba(0,0,0,.15);
+
+    text-align:center;
+
+}
+
+.complete-box h1{
+
+    color:#556B2F;
+
+    margin-bottom:20px;
+
+}
+@media(max-width:768px){
+
+.instructions-box{
+
+    width:95%;
+
+    padding:28px 20px;
+
+    margin:20px auto;
+
+}
+
+.instructions-box h1{
+
+    font-size:1.8rem;
+
+    margin-bottom:20px;
+
+}
+
+.instruction-list{
+
+    margin:20px auto;
+
+    padding-left:20px;
+
+    font-size:.95rem;
+
+    line-height:1.7;
+
+}
+
+.instruction-list li{
+
+    margin-bottom:10px;
+
+}
+
+.btn{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:20px;
+
+}
+.top-bar{
+
+    flex-direction:column;
+
+    gap:12px;
+
+    padding:15px;
+
+}
+
+.story-label{
+
+    font-size:1.1rem;
+
+}
+
+.end-btn{
+
+    width:100%;
+
+}
+#instructionScreen.center-screen{
+
+    justify-content:flex-start;
+
+    padding-top:20px;
+
+}
+.complete-box{
+
+    width:95%;
+
+    padding:28px 20px;
+
+}
+
+.complete-box h1{
+
+    font-size:1.8rem;
+
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Instructions -->
+
+<div
+id="instructionScreen"
+class="screen active center-screen">
+
+<div class="instructions-box">
+
+<h1>
+
+THEMATIC APPERCEPTION TEST (TAT)
+
+</h1>
+
+<ul class="instruction-list">
+
+<li>
+You will be shown 11 pictures and 1 blank slide.
+</li>
+
+<li>
+Each picture will remain visible for 30 seconds.
+</li>
+
+<li>
+After every picture, a blank slide will appear for 4 minutes for story writing.
+</li>
+
+<li>
+A beep sound will indicate the beginning of every picture.
+</li>
+
+<li>
+Write what led to the situation, what is happening and the most likely outcome.
+</li>
+
+<li>
+This is a test of imagination irrespective of your beauty of expression.
+</li>
+
+<li>
+Write your stories in a notebook or on paper.
+</li>
+
+<li>
+Avoid switching tabs or refreshing the page during the test.
+</li>
+
+</ul>
+
+<div class="good-luck">
+
+Good Luck!
+
+</div>
+
+<button
+class="btn"
+onclick="startCountdown()">
+
+Start TAT Practice
+
+</button>
+
+</div>
+
+</div>
+
+<!-- Countdown -->
+
+<div
+id="countdownScreen"
+class="screen center-screen">
+
+<div id="countdownNumber">
+
+10
+
+</div>
+
+</div>
+
+<!-- Picture Screen -->
+
+<div
+id="testScreen"
+class="screen">
+
+<div class="top-bar">
+
+<div
+id="storyLabel"
+class="story-label">
+
+Story 1
+
+</div>
+
+<button
+class="end-btn"
+onclick="endTest()">
+
+End Test
+
+</button>
+
+</div>
+
+<div class="content-area">
+
+<img
+id="tatImage">
+
+<div
+id="blankSlide"
+style="display:none;">
+
+BLANK SLIDE
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Writing Screen -->
+
+<div
+id="writingScreen"
+class="screen center-screen">
+
+<div class="top-bar"
+style="
+width:100%;
+position:absolute;
+top:0;
+left:0;
+">
+
+<div
+id="writingStoryLabel"
+class="story-label">
+
+Story 1
+
+</div>
+
+<button
+class="end-btn"
+onclick="endTest()">
+
+End Test
+
+</button>
+
+</div>
+
+<div class="write-box">
+
+<h1>
+
+WRITE DOWN YOUR STORY
+
+</h1>
+
+<h2 id="writingStoryNumber">
+
+Story 1
+
+</h2>
+
+</div>
+
+</div>
+
+<!-- Completion -->
+
+<div
+id="completionScreen"
+class="screen center-screen">
+
+<div class="complete-box">
+
+<h1>
+
+TAT Practice Completed
+
+</h1>
+
+<p>
+
+12/12
+
+</p>
+
+<button
+class="btn"
+onclick="window.location.replace('psych.html')">
+
+Return To Psychology Practice
+
+</button>
+
+</div>
+
+</div>
+<script src="js/common.js"></script>
+<script>
+
+let selectedImages = [];
+let imageTimer = null;
+let writingTimer = null;
+
+let currentStory = 0;
+
+const IMAGE_TIME = 30000;
+const WRITING_TIME = 240000
+
+async function startCountdown(){
+
+    if(
+    document.documentElement
+    .requestFullscreen
+    ){
+
+        document
+        .documentElement
+        .requestFullscreen()
+        .catch(()=>{});
+
+    }
+
+    const button =
+    document.querySelector(".btn");
+
+    button.disabled = true;
+
+    button.innerText =
+    "Loading Images...";
+
+    try{
+
+        await loadImages();
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        alert(
+        "Unable to load TAT images.\n\n" +
+        error.message
+        );
+
+        button.disabled = false;
+
+        button.innerText =
+        "Start TAT Practice";
+
+        return;
+
+    }
+
+    document
+    .getElementById("instructionScreen")
+    .classList
+    .remove("active");
+
+    document
+    .getElementById("countdownScreen")
+    .classList
+    .add("active");
+
+    let count = 10;
+
+    const display =
+    document.getElementById(
+    "countdownNumber"
+    );
+
+    display.innerText = count;
+
+    const interval = setInterval(()=>{
+
+        count--;
+
+        display.innerText = count;
+
+        if(count <= 0){
+
+            clearInterval(interval);
+
+            startStory(0);
+
+        }
+
+    },1000);
+
+}
+
+async function loadImages(){
+
+    const response =
+    await fetch(
+
+        WEB_APP_URL +
+
+        "?action=getTATImages"
+
+    );
+
+    const images =
+    await response.json();
+
+    if(images.length < 11){
+
+        throw new Error(
+        "At least 11 active TAT images are required."
+        );
+
+    }
+
+    shuffle(images);
+
+    selectedImages =
+    images.slice(0,11);
+
+}
+
+function shuffle(array){
+
+    for(
+
+        let i =
+        array.length - 1;
+
+        i > 0;
+
+        i--
+
+    ){
+
+        const j =
+        Math.floor(
+            Math.random() *
+            (i + 1)
+        );
+
+        [array[i], array[j]] =
+        [array[j], array[i]];
+
+    }
+
+}
+
+function playBeep(){
+
+    const audioContext =
+
+    new (
+
+        window.AudioContext ||
+
+        window.webkitAudioContext
+
+    )();
+
+    const oscillator =
+
+    audioContext
+    .createOscillator();
+
+    const gainNode =
+
+    audioContext
+    .createGain();
+
+    oscillator.connect(
+    gainNode
+    );
+
+    gainNode.connect(
+    audioContext.destination
+    );
+
+    oscillator.frequency.value =
+    800;
+
+    oscillator.type =
+    "sine";
+
+    gainNode.gain.setValueAtTime(
+
+        0.2,
+
+        audioContext.currentTime
+
+    );
+
+    oscillator.start();
+
+    oscillator.stop(
+
+        audioContext.currentTime
+        +
+        0.3
+
+    );
+
+}
+
+function startStory(index){
+
+    currentStory = index;
+
+    document
+    .getElementById(
+    "countdownScreen"
+    )
+    .classList
+    .remove("active");
+
+    document
+    .getElementById(
+    "writingScreen"
+    )
+    .classList
+    .remove("active");
+
+    document
+    .getElementById(
+    "testScreen"
+    )
+    .classList
+    .add("active");
+
+    const storyNo =
+    index + 1;
+
+    document
+    .getElementById(
+    "storyLabel"
+    )
+    .innerText =
+
+    "Story " +
+    storyNo;
+
+    const image =
+    document.getElementById(
+    "tatImage"
+    );
+
+    const blank =
+    document.getElementById(
+    "blankSlide"
+    );
+
+    playBeep();
+
+    if(index === 11){
+
+        image.style.display =
+        "none";
+
+        blank.style.display =
+        "block";
+
+    }
+    else{
+
+        blank.style.display =
+        "none";
+
+        image.style.display =
+        "block";
+
+        image.src =
+
+        "https://drive.google.com/thumbnail?id=" +
+
+        selectedImages[index]
+        .fileId +
+
+        "&sz=w2000";
+
+    }
+
+imageTimer = setTimeout(()=>{
+
+    startWritingPhase(
+        storyNo
+    );
+
+},IMAGE_TIME);
+
+}
+
+function startWritingPhase(storyNo){
+
+    document
+    .getElementById(
+    "testScreen"
+    )
+    .classList
+    .remove("active");
+
+    document
+    .getElementById(
+    "writingScreen"
+    )
+    .classList
+    .add("active");
+
+    document
+    .getElementById(
+    "writingStoryLabel"
+    )
+    .innerText =
+
+    "Story " +
+    storyNo;
+
+    document
+    .getElementById(
+    "writingStoryNumber"
+    )
+    .innerText =
+
+    "Story " +
+    storyNo;
+
+writingTimer = setTimeout(()=>{
+
+    if(currentStory === 11){
+
+        finishTest();
+
+    }
+    else{
+
+        startStory(
+            currentStory + 1
+        );
+
+    }
+
+},WRITING_TIME);
+
+}
+
+function finishTest(){
+
+    clearTimeout(imageTimer);
+
+    clearTimeout(writingTimer);
+
+    history.replaceState(
+        null,
+        null,
+        "psych.html"
+    );
+
+    document
+    .getElementById(
+        "writingScreen"
+    )
+    .classList
+    .remove("active");
+
+    document
+    .getElementById(
+        "completionScreen"
+    )
+    .classList
+    .add("active");
+
+}
+
+function endTest(){
+
+    const confirmEnd = confirm(
+
+        "Are you sure you want to end the test?"
+
+    );
+
+    if(!confirmEnd){
+
+        return;
+
+    }
+
+    clearTimeout(imageTimer);
+
+    clearTimeout(writingTimer);
+
+    window.location.replace(
+        "psych.html"
+    );
+
+}
+
+</script>
+
+
+</body>
+</html>

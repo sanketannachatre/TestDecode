@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Manage TAT</title>
+
+<link
+rel="stylesheet"
+href="../css/admin.css">
+
+<style>
+
+.stats-container{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(180px,1fr)
+    );
+
+    gap:20px;
+
+    margin-bottom:30px;
+
+}
+
+.stat-card{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    text-align:center;
+
+    box-shadow:
+    0 4px 12px
+    rgba(0,0,0,.08);
+
+}
+
+.stat-card h3{
+
+    margin:0;
+
+    color:#556B2F;
+
+}
+
+.stat-card span{
+
+    display:block;
+
+    margin-top:10px;
+
+    font-size:2rem;
+
+    font-weight:bold;
+
+}
+
+.upload-section{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    margin-bottom:30px;
+
+    text-align:center;
+
+    box-shadow:
+    0 4px 12px
+    rgba(0,0,0,.08);
+
+}
+
+.upload-section h2{
+
+    margin-top:0;
+
+}
+
+.upload-status{
+
+    margin-top:15px;
+
+    font-weight:bold;
+
+    color:#556B2F;
+
+}
+
+.gallery{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fill,
+        minmax(220px,220px)
+    );
+
+    justify-content:center;
+
+    gap:20px;
+
+}
+
+.image-card{
+
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 4px 12px
+    rgba(0,0,0,.08);
+
+}
+
+.image-card img{
+
+    width:100%;
+
+    height:180px;
+
+    object-fit:cover;
+
+    cursor:pointer;
+
+}
+
+.image-details{
+
+    padding:15px;
+
+}
+
+.image-details h3{
+
+    margin:0 0 10px;
+
+    word-break:break-word;
+
+}
+
+.status-active{
+
+    color:green;
+
+    font-weight:bold;
+
+}
+
+.status-inactive{
+
+    color:orange;
+
+    font-weight:bold;
+
+}
+
+.image-actions{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:15px;
+
+}
+
+.image-actions button{
+
+    flex:1;
+
+}
+
+.loading{
+
+    text-align:center;
+
+    padding:40px;
+
+    font-size:1.1rem;
+
+}
+.upload-section h2{
+
+    margin-top:0;
+
+    margin-bottom:20px;
+
+}
+.image-modal{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:
+    rgba(0,0,0,.95);
+
+    z-index:9999;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.image-modal img{
+
+    max-width:95%;
+
+    max-height:95%;
+
+    object-fit:contain;
+
+}
+
+.close-modal{
+
+    position:absolute;
+
+    top:20px;
+
+    right:30px;
+
+    color:white;
+
+    font-size:40px;
+
+    cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h1>Manage TAT Images</h1>
+
+<div class="stats-container">
+
+<div class="stat-card">
+
+<h3>Total Images</h3>
+
+<span id="totalImages">
+
+0
+
+</span>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Active</h3>
+
+<span id="activeImages">
+
+0
+
+</span>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Inactive</h3>
+
+<span id="inactiveImages">
+
+0
+
+</span>
+
+</div>
+
+</div>
+
+<div class="upload-section">
+
+<h2>Manage TAT Image Bank</h2>
+
+<button
+class="btn"
+onclick="syncTAT(this)">
+
+Sync
+
+</button>
+
+<br><br>
+
+<div
+class="upload-status"
+id="uploadStatus">
+
+Click Sync Folder to load newly uploaded images.
+
+</div>
+
+</div>
+
+</div>
+
+<div
+class="gallery"
+id="gallery">
+
+<div class="loading">
+
+Loading Images...
+
+</div>
+
+</div>
+
+</div>
+<script src="../js/admin-common.js"></script>
+<script>
+(async function(){
+
+    await requireAdminLogin();
+
+    await loadImages();
+
+})();
+
+
+async function syncTAT(button){
+
+    if(
+    !startButtonLoading(
+        button,
+        "Syncing..."
+    )){
+        return;
+    }
+
+    try{
+
+        const result =
+        await adminPost({
+
+            action:
+            "syncTATFolder"
+
+        });
+
+        if(!result){
+
+            stopButtonLoading(
+                button
+            );
+
+            return;
+
+        }
+
+        if(result.success){
+
+            finishButtonLoading(
+                button,
+                "Synced"
+            );
+
+            await loadImages();
+
+            setTimeout(()=>{
+
+                button.dataset.loading =
+                "false";
+
+                button.disabled =
+                false;
+
+                button.style.pointerEvents =
+                "auto";
+
+                button.innerHTML =
+                "Sync";
+
+            },800);
+
+        }
+        else{
+
+            stopButtonLoading(
+                button
+            );
+
+            alert(
+
+                result.message ||
+
+                "Unable to sync."
+
+            );
+
+        }
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        stopButtonLoading(
+            button
+        );
+
+        alert(
+            "Server Error"
+        );
+
+    }
+
+}
+
+async function loadImages(){
+
+    const gallery =
+    document
+    .getElementById(
+    "gallery"
+    );
+
+    gallery.innerHTML =
+
+    "<div class='loading'>Loading Images...</div>";
+
+    try{
+
+      const images =
+await adminGet(
+"getAllTATImages"
+);
+
+if(!images || images.length === 0){
+
+    gallery.innerHTML =
+    "<div class='loading'>No Images Found</div>";
+
+    document.getElementById("totalImages").innerText = 0;
+    document.getElementById("activeImages").innerText = 0;
+    document.getElementById("inactiveImages").innerText = 0;
+
+    return;
+
+}
+
+images.reverse();
+
+        let activeCount = 0;
+
+        let html = "";
+
+        images.forEach(image => {
+
+            if(
+
+                image.active ===
+                "YES"
+
+            ){
+
+                activeCount++;
+
+            }
+
+            html += `
+
+            <div class="image-card">
+
+<img
+src="https://drive.google.com/thumbnail?id=${image.fileId}&sz=w800"
+alt="${image.fileName}"
+onclick="openModal('${image.fileId}')">
+
+                <div class="image-details">
+
+                    <h3>
+
+                    ${image.fileName}
+
+                    </h3>
+
+                    <p>
+
+                    ID :
+                    ${image.id}
+
+                    </p>
+
+                    <p class="${
+                    image.active === "YES"
+                    ?
+                    "status-active"
+                    :
+                    "status-inactive"
+                    }">
+
+                    ${
+                    image.active === "YES"
+                    ?
+                    "Active"
+                    :
+                    "Inactive"
+                    }
+
+                    </p>
+
+                    <div class="image-actions">
+
+                        <button
+
+                        class="btn"
+
+onclick="toggleImage(
+this,
+${image.rowNumber}
+)">
+
+                        ${
+                        image.active === "YES"
+                        ?
+                        "Disable"
+                        :
+                        "Enable"
+                        }
+
+                        </button>
+
+                        <button
+
+                        class="btn"
+
+onclick="deleteImage(
+this,
+${image.rowNumber}
+)">
+
+                        Delete
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            `;
+
+        });
+
+        gallery.innerHTML = html;
+
+        document
+        .getElementById(
+        "totalImages"
+        )
+        .innerText =
+        images.length;
+
+        document
+        .getElementById(
+        "activeImages"
+        )
+        .innerText =
+        activeCount;
+
+        document
+        .getElementById(
+        "inactiveImages"
+        )
+        .innerText =
+        images.length
+        -
+        activeCount;
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        gallery.innerHTML =
+
+        "<div class='loading'>Unable To Load Images</div>";
+
+    }
+
+}
+
+async function toggleImage(button,rowNumber){
+
+    if(
+    !startButtonLoading(
+        button,
+        "Updating..."
+    )){
+        return;
+    }
+
+    try{
+
+        const result =
+        await adminPost({
+
+            action:
+            "toggleTATImage",
+
+            rowNumber:
+            rowNumber
+
+        });
+
+        if(!result){
+
+            stopButtonLoading(
+                button
+            );
+
+            return;
+
+        }
+
+        if(result.success){
+
+finishButtonLoading(
+    button,
+    "Updated"
+);
+
+loadImages();
+        }
+        else{
+
+            stopButtonLoading(
+                button
+            );
+
+            alert(
+                result.message ||
+                "Unable to update."
+            );
+
+        }
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        stopButtonLoading(
+            button
+        );
+
+    }
+
+}
+
+async function deleteImage(button,rowNumber){
+
+    const confirmDelete =
+    confirm(
+    "Delete this image from TAT bank?"
+    );
+
+    if(!confirmDelete){
+
+        return;
+
+    }
+
+    if(
+    !startButtonLoading(
+        button,
+        "Deleting..."
+    )){
+        return;
+    }
+
+    try{
+
+        const result =
+        await adminPost({
+
+            action:
+            "deleteTATImage",
+
+            rowNumber:
+            rowNumber
+
+        });
+
+        if(!result){
+
+            stopButtonLoading(
+                button
+            );
+
+            return;
+
+        }
+
+        if(result.success){
+
+            finishButtonLoading(
+                button,
+                "Deleted"
+            );
+
+            loadImages();
+
+        }
+        else{
+
+            stopButtonLoading(
+                button
+            );
+
+            alert(
+                result.message ||
+                "Unable to delete."
+            );
+
+        }
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        stopButtonLoading(
+            button
+        );
+
+    }
+
+}
+function openModal(fileId){
+
+    document
+    .getElementById("modalImage")
+    .src =
+
+    "https://drive.google.com/thumbnail?id=" +
+
+    fileId +
+
+    "&sz=w2000";
+
+    document
+    .getElementById("imageModal")
+    .style.display =
+
+    "flex";
+
+}
+
+function closeModal(){
+
+    document
+    .getElementById("imageModal")
+    .style.display =
+
+    "none";
+
+}
+</script>
+<div
+id="imageModal"
+class="image-modal">
+
+<span
+class="close-modal"
+onclick="closeModal()">
+
+&times;
+
+</span>
+
+<img
+id="modalImage">
+
+</div>
+</body>
+
+</html>

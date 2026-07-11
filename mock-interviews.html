@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+<title>Decode SSB Mock Interviews</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+
+/* ===========================
+   SEARCH SECTION
+=========================== */
+
+.search-container{
+
+    width:92%;
+
+    max-width:650px;
+
+    margin:35px auto;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:16px;
+
+    box-shadow:0 8px 22px rgba(0,0,0,.08);
+
+}
+
+.search-container h1{
+
+    color:var(--olive);
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+}
+
+.search-container input{
+
+    width:100%;
+
+}
+
+.submit-btn{
+
+    width:100%;
+
+    margin-top:15px;
+
+}
+
+/* ===========================
+   RESULTS
+=========================== */
+
+#results{
+
+    width:92%;
+
+    max-width:1050px;
+
+    margin:30px auto 60px;
+
+}
+
+/* ===========================
+   INTERVIEW CARD
+=========================== */
+
+.interview-card{
+
+    background:white;
+
+    border-radius:16px;
+
+    padding:24px;
+
+    margin-bottom:22px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.candidate-header{
+
+    background:var(--olive);
+
+    color:white;
+
+    padding:12px 18px;
+
+    border-radius:10px;
+
+    margin-bottom:18px;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    line-height:1.5;
+
+    min-height:auto;
+
+}
+
+.interview-card h3{
+
+    color:var(--gold);
+
+    margin-bottom:20px;
+
+}
+
+.interview-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+    margin-bottom:22px;
+
+}
+
+.interview-grid div{
+
+    background:#f7f7f7;
+
+    border-radius:10px;
+
+    padding:16px;
+
+}
+
+.interview-grid strong{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:var(--olive);
+
+}
+
+.interview-grid p{
+
+    margin:0;
+
+    word-break:break-word;
+
+}
+
+.meeting-btn{
+
+    display:block;
+
+    width:100%;
+
+    text-align:center;
+
+    background:var(--olive);
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.meeting-btn:hover{
+
+    background:var(--gold);
+
+    color:#222;
+
+}
+
+.no-data{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:12px;
+
+    text-align:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+.search-container{
+
+    width:95%;
+
+    padding:22px;
+
+}
+
+.search-container h1{
+
+    font-size:1.7rem;
+
+}
+
+#results{
+
+    width:95%;
+
+}
+
+.interview-card{
+
+    padding:18px;
+
+}
+
+.candidate-header{
+
+    font-size:1rem;
+
+    line-height:1.6;
+
+}
+
+.interview-grid{
+
+    grid-template-columns:1fr;
+
+    gap:14px;
+
+}
+
+.interview-grid div{
+
+    padding:14px;
+
+}
+
+.meeting-btn{
+
+    padding:12px;
+
+}
+
+}
+
+</style>
+</head>
+<body>
+<nav>
+
+<a href="index.html" class="brand">
+
+    <img src="assets/logo.jpg" alt="Decode SSB">
+
+    <span>DECODE SSB</span>
+
+</a>
+
+    <button class="menu-btn" onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="index.html">Home</a>
+
+        <a href="mock-enrollment.html">
+            Enroll For Mock Interview
+        </a>
+
+        <a href="mock-interviews.html">
+            My Mock Interviews
+        </a>
+
+        <a href="find-buddy.html">
+            Find Buddy
+        </a>
+
+        <a href="contact.html">
+            Contact Us
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="ticker">
+
+    <div
+    class="ticker-content"
+    id="tickerContent">
+
+    Loading updates...
+
+    </div>
+
+</div>
+
+<div class="search-container">
+
+    <h1>My Mock Interviews</h1>
+
+    <div class="form-group">
+
+        <label>Candidate ID</label>
+
+        <input
+            type="text"
+            id="candidateId"
+            placeholder="Enter Candidate ID"
+            style="text-transform:uppercase;">
+
+    </div>
+
+    <button
+        class="submit-btn"
+        onclick="loadInterviews()">
+
+        View My Mock Interviews
+
+    </button>
+
+</div>
+
+<div id="results"></div>
+<script src="js/common.js"></script>
+<script>
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList.toggle("show");
+
+}
+async function loadInterviews(){
+
+    const candidateId =
+    document
+    .getElementById("candidateId")
+    .value
+    .trim()
+    .toUpperCase();
+
+    if(candidateId === ""){
+
+        alert("Enter Candidate ID");
+
+        return;
+
+    }
+
+    document
+    .getElementById("results")
+    .innerHTML =
+    "<h3>Loading...</h3>";
+
+    try{
+
+        const response =
+        await fetch(
+
+            WEB_APP_URL +
+
+            "?action=getMockInterviews&candidateId=" +
+
+            encodeURIComponent(candidateId)
+
+        );
+
+        const interviews =
+        await response.json();
+
+        let html = "";
+
+        if(interviews.length===0){
+
+            html =
+            "<div class='no-data'>No interviews scheduled.</div>";
+
+        }
+        else{
+
+            interviews.forEach((interview,index)=>{
+
+                html += `
+
+<div class="interview-card">
+
+<div class="candidate-header">
+
+<strong>${interview.candidateId}</strong><br>
+
+${interview.name}
+
+</div>
+
+<h3>
+
+Mock #${index+1}
+
+</h3>
+
+<div class="interview-grid">
+
+<div>
+
+<strong>Date</strong>
+
+<p>${interview.mockDate}</p>
+
+</div>
+
+<div>
+
+<strong>Interviewer 1</strong>
+
+<p>${interview.interviewer1}</p>
+
+</div>
+
+<div>
+
+<strong>Interviewer 2</strong>
+
+<p>${interview.interviewer2}</p>
+
+</div>
+
+</div>
+
+<a
+href="${interview.meetingLink}"
+target="_blank"
+class="meeting-btn">
+
+Join Meeting
+
+</a>
+
+</div>
+
+`;
+
+            });
+
+        }
+
+        document
+        .getElementById("results")
+        .innerHTML =
+        html;
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        document
+        .getElementById("results")
+        .innerHTML =
+
+        "<div class='no-data'>Unable to load interviews.</div>";
+
+    }
+
+}
+
+document
+.getElementById("candidateId")
+.addEventListener("keypress",function(event){
+
+    if(event.key === "Enter"){
+
+        loadInterviews();
+
+    }
+
+});
+
+let currentPage =
+window.location.pathname
+.split("/")
+.pop();
+
+if(
+currentPage === ""
+||
+currentPage === "/"
+){
+
+currentPage =
+"index.html";
+
+}
+
+document
+.querySelectorAll(".nav-links a")
+.forEach(link => {
+
+    const href =
+    link.getAttribute("href");
+
+    if(href === currentPage){
+
+        link.classList.add("active");
+
+    }
+
+});
+loadTicker();
+
+async function loadTicker(){
+
+try{
+
+const response =
+await fetch(
+
+WEB_APP_URL +
+"?action=getUpdates"
+
+);
+
+const updates =
+await response.json();
+
+if(updates.length === 0){
+
+document
+.getElementById("tickerContent")
+.innerHTML =
+
+"📢 Welcome To Decode SSB";
+
+return;
+
+}
+
+let tickerText = "";
+
+updates.forEach(update => {
+
+tickerText +=
+
+"📢 " +
+update +
+" • ";
+
+});
+
+document
+.getElementById("tickerContent")
+.innerHTML =
+tickerText;
+
+}
+catch(error){
+
+console.error(error);
+
+document
+.getElementById("tickerContent")
+.innerHTML =
+
+"📢 Welcome To Decode SSB";
+
+}
+
+}
+document
+.querySelectorAll(".nav-links a")
+.forEach(link=>{
+
+    link.addEventListener("click",()=>{
+
+        document
+        .getElementById("navLinks")
+        .classList.remove("show");
+
+    });
+
+});
+</script>
+</body>
+</html>

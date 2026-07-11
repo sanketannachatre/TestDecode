@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>GTO Module | Decode SSB</title>
+
+<link
+rel="stylesheet"
+href="css/style.css">
+
+<style>
+
+/* ==================================================
+   PAGE HEADER
+================================================== */
+
+.page-header{
+
+    max-width:760px;
+
+    margin:30px auto;
+
+    text-align:center;
+
+}
+
+.page-header h1{
+
+    color:var(--olive);
+
+    font-size:2.8rem;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.page-header p{
+
+    color:#555;
+
+    font-size:1rem;
+
+    line-height:1.7;
+
+}
+
+.page-header::after{
+
+    content:"";
+
+    display:block;
+
+    width:90px;
+
+    height:3px;
+
+    margin:15px auto 0;
+
+    background:var(--gold);
+
+    border-radius:20px;
+
+}
+
+/* ==================================================
+   GTO CONTAINER
+================================================== */
+
+.gto-container{
+
+    width:92%;
+
+    max-width:980px;
+
+    margin:35px auto 50px;
+
+}
+
+/* ==================================================
+   GTO CARD
+================================================== */
+
+.gto-card{
+
+    background:#fff;
+
+    border-radius:14px;
+
+    margin-bottom:16px;
+
+    overflow:hidden;
+
+    border-left:5px solid transparent;
+
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+
+    transition:.30s;
+
+}
+
+.gto-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 12px 28px rgba(0,0,0,.14);
+
+}
+
+.gto-card.active{
+
+    border-left-color:var(--olive);
+
+}
+
+/* ==================================================
+   HEADER
+================================================== */
+
+.gto-header{
+
+    width:100%;
+
+    background:white;
+
+    border:none;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 22px;
+
+    color:var(--olive);
+
+    font-size:1.1rem;
+
+    font-weight:700;
+
+    transition:.30s;
+
+}
+
+.gto-header:hover{
+
+    background:#faf9f2;
+
+}
+
+.gto-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+/* ==================================================
+   ARROW
+================================================== */
+
+.arrow{
+
+    font-size:1.2rem;
+
+    color:var(--gold);
+
+    transition:transform .30s ease;
+
+}
+
+.arrow.rotate{
+
+    transform:rotate(90deg);
+
+}
+
+/* ==================================================
+   CONTENT
+================================================== */
+
+.gto-content{
+
+    max-height:0;
+
+    overflow:hidden;
+
+    opacity:0;
+
+    padding:0 22px;
+
+    transition:
+
+        max-height .35s ease,
+
+        opacity .30s ease,
+
+        padding .35s
+}
+.gto-content{
+
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    padding:0 22px;
+    transition:max-height .35s ease,opacity .3s ease,padding .35s ease;
+
+}
+
+.gto-content.open{
+
+    opacity:1;
+    padding:0 22px 22px;
+
+}
+
+.gto-content h3{
+
+    margin-top:18px;
+    color:var(--olive);
+
+}
+
+.gto-content p{
+
+    margin:10px 0;
+    line-height:1.8;
+
+}
+</style>
+</head>
+
+<body>
+
+<div id="main-content">
+
+<nav>
+
+<a
+href="index.html"
+class="brand">
+
+<img
+src="assets/logo.jpg"
+alt="Decode SSB">
+
+<span>DECODE SSB</span>
+
+</a>
+
+<button
+class="menu-btn"
+onclick="toggleMenu()">
+
+☰
+
+</button>
+
+<div
+class="nav-links"
+id="navLinks">
+
+<a href="index.html">
+
+Home
+
+</a>
+
+<a href="mock-enrollment.html">
+
+Enroll For Mock Interview
+
+</a>
+
+<a href="mock-interviews.html">
+
+My Mock Interviews
+
+</a>
+
+<a href="find-buddy.html">
+
+Find Buddy
+
+</a>
+
+<a href="contact.html">
+
+Contact Us
+
+</a>
+
+</div>
+
+</nav>
+
+<div class="ticker">
+
+<div
+id="tickerContent"
+class="ticker-content">
+
+Loading updates...
+
+</div>
+
+</div>
+
+<div class="container">
+
+<section class="page-header">
+
+<h1>
+
+GTO MODULE
+
+</h1>
+
+<p>
+
+Learn about every Group Testing Officer task conducted during the SSB Interview.
+
+Click on any test below to understand its <strong>Purpose</strong> and <strong>Conduct</strong>.
+
+</p>
+
+</section>
+
+<div class="gto-container">
+<!-- ===========================
+     GROUP DISCUSSION
+=========================== -->
+
+<div class="gto-card">
+
+<button class="gto-header">
+
+<div class="gto-title">
+
+👥 Group Discussion (GD)
+
+</div>
+
+<span class="arrow">▶</span>
+
+</button>
+
+<div class="gto-content">
+
+<h3>🎯 Purpose</h3>
+
+<p>
+Group Discussion is conducted to assess a candidate's awareness, logical reasoning, communication skills, confidence, initiative, and ability to work effectively within a group. It also helps evaluate listening skills, cooperation, and the ability to influence others through meaningful and well-supported arguments.
+</p>
+
+<h3>📋 Conduct</h3>
+
+<p>
+This is the first task of the GTO series and consists of two rounds. Candidates sit in a circle and discuss topics assigned by the GTO, with each discussion lasting about 20 minutes. The first topic is generally based on current affairs, while the second focuses on social issues. The objective is to express ideas clearly and participate actively; no formal conclusion is expected.
+</p>
+
+</div>
+
+</div>
+
+<!-- ===========================
+     GROUP PLANNING EXERCISE
+=========================== -->
+
+<div class="gto-card">
+
+<button class="gto-header">
+
+<div class="gto-title">
+
+🗺️ Group Planning Exercise (GPE)
+
+</div>
+
+<span class="arrow">▶</span>
+
+</button>
+
+<div class="gto-content">
+
+<h3>🎯 Purpose</h3>
+
+<p>
+The Group Planning Exercise evaluates a candidate's analytical thinking, planning ability, logical reasoning, practical intelligence, decision-making, and communication skills. It also assesses how effectively a candidate works with others to arrive at a common solution.
+</p>
+
+<h3>📋 Conduct</h3>
+
+<p>
+Candidates are first briefed about a model and a problem scenario by the GTO. After reading the situation, each candidate prepares an individual written solution. The group then discusses the problem together to develop a common plan, which is finally presented to the GTO by a nominated member.
+</p>
+
+</div>
+
+</div>
+
+<!-- ===========================
+     PGT
+=========================== -->
+
+<div class="gto-card">
+
+<button class="gto-header">
+
+<div class="gto-title">
+
+🪵 Progressive Group Task (PGT)
+
+</div>
+
+<span class="arrow">▶</span>
+
+</button>
+
+<div class="gto-content">
+
+<h3>🎯 Purpose</h3>
+
+<p>
+The Progressive Group Task is designed to assess leadership, teamwork, initiative, practical intelligence, planning ability, communication, and effective use of available resources while solving physical problems as a group.
+</p>
+
+<h3>📋 Conduct</h3>
+
+<p>
+The group is required to cross a series of progressively challenging obstacles within the allotted time using helping materials such as planks, ropes and wooden logs. Candidates must work together while following the prescribed rules and carrying a common load throughout the task.
+</p>
+
+</div>
+
+</div>
+<!-- ===========================
+     SNAKE RACE
+=========================== -->
+
+<div class="gto-card">
+
+<button class="gto-header">
+
+<div class="gto-title">
+
+🐍 Snake Race (Group Obstacle Race)
+
+</div>
+
+<span class="arrow">▶</span>
+
+</button>
+
+<div class="gto-content">
+
+<h3>🎯 Purpose</h3>
+
+<p>
+The Group Obstacle Race assesses team spirit, enthusiasm, cooperation, coordination, physical stamina, determination, and the ability to motivate and support fellow team members during a competitive task.
+</p>
+
+<h3>📋 Conduct</h3>
+
+<p>
+Competing groups race through a series of obstacles while carrying a rolled-up tent known as the "Snake". The entire team must remain together, follow the prescribed rules, and ensure that the load is carried safely until the finish line.
+</p>
+
+</div>
+
+</div>
+
+<!-- ===========================
+     HGT
+=========================== -->
+
+<div class="gto-card">
+
+<button class="gto-header">
+
+<div class="gto-title">
+
+🤝 Half Group Task (HGT)
+
+</div>
+
+<span class="arrow">▶</span>
+
+</button>
+
+<div class="gto-content">
+
+<h3>🎯 Purpose</h3>
+
+<p>
+The Half Group Task provides the GTO with a closer assessment of each candidate's leadership, communication, planning, teamwork, initiative, confidence, and decision-making abilities by reducing the size of the group.
+</p>
+
+<h3>📋 Conduct</h3>
+
+<p>
+The original group is divided into two smaller groups, each of which is required to negotiate a single obstacle using the same helping materials and rules as the Progressive Group Task. The smaller group size allows every candidate greater opportunity to participate actively.
+</p>
+
+</div>
+
+</div>
+
+<!-- ===========================
+     LECTURETTE
+=========================== -->
+
+<div class="gto-card">
+
+<button class="gto-header">
+
+<div class="gto-title">
+
+🎤 Lecturette
+
+</div>
+
+<span class="arrow">▶</span>
+
+</button>
+
+<div class="gto-content">
+
+<h3>🎯 Purpose</h3>
+
+<p>
+The Lecturette assesses a candidate's confidence, communication skills, clarity of thought, general awareness, and ability to organize ideas logically. It also evaluates public speaking ability, composure under pressure, and the capacity to influence an audience through effective expression.
+</p>
+
+<h3>📋 Conduct</h3>
+
+<p>
+Each candidate is given a card containing four topics and is free to choose one. After three minutes of preparation, the candidate delivers a three-minute speech before the group. The task evaluates both the quality of content and the manner in which it is presented.
+</p>
+
+</div>
+
+</div>
+
+<!-- ===========================
+     INDIVIDUAL OBSTACLES
+=========================== -->
+
+<div class="gto-card">
+
+<button class="gto-header">
+
+<div class="gto-title">
+
+🏃 Individual Obstacles
+
+</div>
+
+<span class="arrow">▶</span>
+
+</button>
+
+<div class="gto-content">
+
+<h3>🎯 Purpose</h3>
+
+<p>
+Individual Obstacles assess a candidate's courage, determination, self-confidence, physical stamina, speed of decision-making, and ability to perform under pressure. The task also reflects planning ability, effective use of time, and willingness to take on challenges.
+</p>
+
+<h3>📋 Conduct</h3>
+
+<p>
+Candidates attempt ten obstacles of varying difficulty within three minutes. Each obstacle carries specific marks, and candidates may choose the order in which they attempt them. Obstacles can be repeated only after all ten have been successfully completed.
+</p>
+
+</div>
+
+</div>
+
+<!-- ===========================
+     COMMAND TASK
+=========================== -->
+
+<div class="gto-card">
+
+<button class="gto-header">
+
+<div class="gto-title">
+
+⭐ Command Task
+
+</div>
+
+<span class="arrow">▶</span>
+
+</button>
+
+<div class="gto-content">
+
+<h3>🎯 Purpose</h3>
+
+<p>
+The Command Task evaluates leadership, initiative, planning ability, effective intelligence, communication skills, decision-making, and the ability to organize and motivate a team while solving practical problems.
+</p>
+
+<h3>📋 Conduct</h3>
+
+<p>
+Each candidate is appointed as the commander of a task and is allowed to select two group members as helpers. The candidate is responsible for planning and executing the task using the available helping materials while leading the team effectively within the allotted time.
+</p>
+</div>
+
+</div>
+
+
+<!-- ===========================
+     FINAL GROUP TASK
+=========================== -->
+
+<div class="gto-card">
+
+<button class="gto-header">
+
+<div class="gto-title">
+
+🏁 Final Group Task (FGT)
+
+</div>
+
+<span class="arrow">▶</span>
+
+</button>
+
+<div class="gto-content">
+
+<h3>🎯 Purpose</h3>
+
+<p>
+The Final Group Task provides the GTO with a final opportunity to observe each candidate's teamwork, leadership, cooperation, initiative, communication, and overall contribution after the completion of all previous GTO activities.
+</p>
+
+<h3>📋 Conduct</h3>
+
+<p>
+The entire group is required to negotiate a single obstacle similar to the Progressive Group Task using the prescribed helping materials and rules. The task is completed as a team, allowing the GTO to make final observations on the group's coordination and each candidate's participation.
+</p>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+<footer>
+
+Service Before Self
+
+</footer>
+
+</div>
+<script src="js/common.js"></script>
+<script>
+
+
+/* ======================================
+   SHOW PAGE
+====================================== */
+
+document
+.getElementById("main-content")
+.classList.add("show");
+
+/* ======================================
+   MOBILE MENU
+====================================== */
+
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList.toggle("show");
+
+}
+
+/* ======================================
+   ACTIVE NAVIGATION
+====================================== */
+
+const currentPage =
+
+window.location.pathname
+.split("/")
+.pop();
+
+document
+.querySelectorAll(".nav-links a")
+.forEach(link=>{
+
+    if(link.getAttribute("href")===currentPage){
+
+        link.classList.add("active");
+
+    }
+
+});
+
+/* ======================================
+   LOAD TICKER
+====================================== */
+
+loadTicker();
+
+async function loadTicker(){
+
+    try{
+
+        const response =
+        await fetch(
+
+            WEB_APP_URL +
+
+            "?action=getUpdates"
+
+        );
+
+        const updates =
+        await response.json();
+
+        const ticker =
+
+        document.getElementById(
+        "tickerContent"
+        );
+
+        if(!updates || updates.length===0){
+
+            ticker.innerHTML =
+
+            "📢 Welcome To Decode SSB";
+
+            return;
+
+        }
+
+        let text = "";
+
+        updates.forEach(update=>{
+
+            text +=
+
+            "📢 " +
+
+            update +
+
+            " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ";
+
+        });
+
+        ticker.innerHTML = text;
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        document
+        .getElementById(
+        "tickerContent"
+        )
+        .innerHTML =
+
+        "📢 Welcome To Decode SSB";
+
+    }
+
+}
+
+/* ======================================
+   ACCORDION
+====================================== */
+
+const headers =
+
+document.querySelectorAll(
+".gto-header"
+);
+
+headers.forEach(header=>{
+
+    header.addEventListener(
+
+        "click",
+
+        function(){
+
+            const card =
+
+            this.parentElement;
+
+            const content =
+
+            this.nextElementSibling;
+
+            const arrow =
+
+            this.querySelector(
+            ".arrow"
+            );
+
+            const isOpen =
+
+            content.classList.contains(
+            "open"
+            );
+
+            /* Close every card */
+
+            document
+            .querySelectorAll(".gto-card")
+            .forEach(c=>{
+
+                c.classList.remove(
+                "active"
+                );
+
+            });
+
+            document
+            .querySelectorAll(".gto-content")
+            .forEach(c=>{
+
+                c.classList.remove(
+                "open"
+                );
+
+                c.style.maxHeight = null;
+
+            });
+
+            document
+            .querySelectorAll(".arrow")
+            .forEach(a=>{
+
+                a.classList.remove(
+                "rotate"
+                );
+
+            });
+
+            /* Open selected */
+
+            if(!isOpen){
+
+                card.classList.add(
+                "active"
+                );
+
+                content.classList.add(
+                "open"
+                );
+
+                content.style.maxHeight =
+
+                content.scrollHeight +
+
+                "px";
+
+                arrow.classList.add(
+                "rotate"
+                );
+
+            }
+
+        }
+
+    );
+
+});
+
+/* ======================================
+   CLOSE MOBILE MENU
+====================================== */
+
+document
+.querySelectorAll(".nav-links a")
+.forEach(link=>{
+
+    link.addEventListener(
+
+        "click",
+
+        ()=>{
+
+            document
+            .getElementById(
+            "navLinks"
+            )
+            .classList.remove(
+            "show"
+            );
+
+        }
+
+    );
+
+});
+
+</script>
+
+</body>
+
+</html>

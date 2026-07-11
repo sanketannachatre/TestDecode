@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>WAT Practice</title>
+
+<style>
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+body{
+
+    font-family:Arial,sans-serif;
+    background:#f5f5f0;
+    color:#333;
+    min-height:100vh;
+
+}
+
+.screen{
+
+    display:none;
+
+    min-height:100vh;
+
+    padding:40px;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+}
+
+.screen.active{
+
+    display:flex;
+
+}
+
+.card{
+
+    background:white;
+
+    max-width:900px;
+
+    width:100%;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 6px 20px
+    rgba(0,0,0,.08);
+
+    text-align:center;
+
+}
+
+.card h1{
+
+    color:#556B2F;
+
+    margin-bottom:25px;
+
+}
+
+.card ul{
+
+    text-align:left;
+
+    max-width:650px;
+
+    margin:auto;
+
+    line-height:2;
+
+    font-size:18px;
+
+}
+
+.card li{
+
+    margin-bottom:10px;
+
+}
+
+.btn{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:15px 30px;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    margin-top:25px;
+
+}
+
+.btn-primary{
+
+    background:#556B2F;
+
+    color:white;
+
+}
+
+.btn-danger{
+
+    background:#c62828;
+
+    color:white;
+
+}
+
+.countdown-number{
+
+    font-size:120px;
+
+    color:#556B2F;
+
+    font-weight:bold;
+
+}
+
+.word-label{
+
+    position:absolute;
+
+    top:20px;
+
+    left:20px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    color:white;
+
+}
+
+.word-screen{
+
+    background:#000;
+
+    color:white;
+
+    position:relative;
+
+}
+
+.word{
+
+    font-size:90px;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    letter-spacing:2px;
+
+}
+
+.end-btn{
+
+    position:absolute;
+
+    top:20px;
+
+    right:20px;
+
+}
+
+.completion-icon{
+
+    font-size:80px;
+
+    margin-bottom:20px;
+
+}
+
+.completion-title{
+
+    color:#556B2F;
+
+    margin-bottom:15px;
+
+}
+
+@media(max-width:768px){
+
+    .card{
+
+        padding:25px;
+
+    }
+
+    .card ul{
+
+        font-size:16px;
+
+    }
+
+    .countdown-number{
+
+        font-size:80px;
+
+    }
+
+    .word{
+
+        font-size:48px;
+
+        padding:20px;
+
+        word-break:break-word;
+
+    }
+.word-label{
+
+    position:static;
+
+    margin-bottom:15px;
+
+    text-align:center;
+
+    font-size:18px;
+
+}
+
+.end-btn{
+
+    position:absolute;
+
+    top:15px;
+
+    right:15px;
+
+    width:auto;
+
+    margin:0;
+
+}
+
+.word-screen{
+
+    justify-content:center;
+
+    padding:20px;
+
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Instructions -->
+
+<div
+id="instructionScreen"
+class="screen active">
+
+<div class="card">
+
+<h1>
+
+Word Association Test
+
+</h1>
+
+<ul>
+
+<li>
+You will be shown 60 words one after the other.
+</li>
+
+<li>
+You will get 15 seconds to see think and write a sentence around the word.
+</li>
+<li>
+
+You may or may not use the word in the sentence.
+</li>
+
+<li>
+After every 20 words a blank slide will appear to allow you to turn your page.
+</li>
+
+
+<li>
+Write the first thought that comes to your mind.
+</li>
+
+<li>
+A beep sound will indicate the beginning of every word.
+</li>
+
+</ul>
+<div class="good-luck">
+
+Good Luck!
+
+</div>
+<button
+id="startBtn"
+class="btn btn-primary"
+onclick="startCountdown()">
+
+Start WAT Practice
+
+</button>
+
+</div>
+
+</div>
+
+<!-- Countdown -->
+
+<div
+id="countdownScreen"
+class="screen">
+
+<div
+id="countdownNumber"
+class="countdown-number">
+
+10
+
+</div>
+
+</div>
+<div
+id="blankScreen"
+class="screen">
+
+<div class="card">
+
+<h1>
+
+TURN PAGE
+
+</h1>
+
+<p
+style="
+font-size:24px;
+margin-top:20px;
+">
+
+Prepare for the next set of words
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Word Screen -->
+
+<div
+id="wordScreen"
+class="screen word-screen">
+
+<div
+id="wordLabel"
+class="word-label">
+
+Word 1 of 60
+
+</div>
+
+<button
+class="btn btn-danger end-btn"
+onclick="endTest()">
+
+End Test
+
+</button>
+
+<div
+id="currentWord"
+class="word">
+
+LEADER
+
+</div>
+
+</div>
+
+<!-- Completion -->
+
+<div
+id="completionScreen"
+class="screen">
+
+<div class="card">
+
+<div class="completion-icon">
+
+✅
+
+</div>
+
+<h1
+class="completion-title">
+
+WAT Practice Completed
+
+</h1>
+
+<p>
+
+You have successfully completed
+the Word Association Test.
+
+</p>
+
+<button
+class="btn"
+onclick="window.location.replace('psych.html')">
+
+Return to Psychology Module
+
+</button>
+
+</div>
+
+</div>
+<script src="js/common.js"></script>
+<script>
+
+let selectedWords = [];
+let wordTimer = null;
+let blankTimer = null;
+
+
+let currentWordIndex = 0;
+
+const WORD_TIME = 15000;
+
+async function startCountdown(){
+
+
+const button =
+document.getElementById(
+"startBtn"
+);
+
+if(button){
+
+    button.disabled = true;
+
+    button.innerText =
+    "Starting Test...";
+
+}
+
+if(
+document.documentElement
+.requestFullscreen
+){
+
+    document
+    .documentElement
+    .requestFullscreen()
+    .catch(()=>{});
+
+}
+
+try{
+
+    await loadWords();
+
+}
+catch(error){
+
+    alert(
+    error.message
+    );
+
+    if(button){
+
+        button.disabled = false;
+
+        button.innerText =
+        "Start WAT Practice";
+
+    }
+
+    return;
+
+}
+
+document
+.getElementById(
+"instructionScreen"
+)
+.classList
+.remove("active");
+
+document
+.getElementById(
+"countdownScreen"
+)
+.classList
+.add("active");
+
+let count = 10;
+
+const display =
+document.getElementById(
+"countdownNumber"
+);
+
+display.innerText =
+count;
+
+const interval =
+
+setInterval(()=>{
+
+    count--;
+
+    display.innerText =
+    count;
+
+    if(count <= 0){
+
+        clearInterval(
+        interval
+        );
+
+        startWord(0);
+
+    }
+
+},1000);
+
+
+}
+
+
+async function loadWords(){
+
+    const response =
+    await fetch(
+
+        WEB_APP_URL +
+
+        "?action=getWATWords"
+
+    );
+
+    const words =
+    await response.json();
+
+    if(words.length < 60){
+
+        throw new Error(
+
+        "Minimum 60 words are required in the WAT bank."
+
+        );
+
+    }
+
+    shuffle(words);
+
+    selectedWords =
+    words.slice(0,60);
+
+}
+
+function shuffle(array){
+
+    for(
+
+        let i =
+        array.length - 1;
+
+        i > 0;
+
+        i--
+
+    ){
+
+        const j =
+
+        Math.floor(
+
+            Math.random()
+            *
+            (i + 1)
+
+        );
+
+        [
+
+            array[i],
+
+            array[j]
+
+        ] = [
+
+            array[j],
+
+            array[i]
+
+        ];
+
+    }
+
+}
+
+function playBeep(){
+
+    const audioContext =
+
+    new (
+
+        window.AudioContext ||
+
+        window.webkitAudioContext
+
+    )();
+
+    const oscillator =
+
+    audioContext
+    .createOscillator();
+
+    const gainNode =
+
+    audioContext
+    .createGain();
+
+    oscillator.connect(
+    gainNode
+    );
+
+    gainNode.connect(
+    audioContext.destination
+    );
+
+    oscillator.frequency.value =
+    800;
+
+    oscillator.type =
+    "sine";
+
+    gainNode.gain.setValueAtTime(
+
+        0.2,
+
+        audioContext.currentTime
+
+    );
+
+    oscillator.start();
+
+    oscillator.stop(
+
+        audioContext.currentTime
+        +
+        0.3
+
+    );
+
+}
+
+function startWord(index){
+
+currentWordIndex =
+index;
+
+document
+.getElementById(
+"blankScreen"
+)
+?.classList
+.remove("active");
+
+document
+.getElementById(
+"countdownScreen"
+)
+.classList
+.remove("active");
+
+document
+.getElementById(
+"wordScreen"
+)
+.classList
+.add("active");
+
+playBeep();
+
+document
+.getElementById(
+"wordLabel"
+)
+.innerText =
+
+"Word " +
+
+(index + 1) +
+
+" of 60";
+
+document
+.getElementById(
+"currentWord"
+)
+.innerText =
+
+selectedWords[index]
+.word;
+
+wordTimer = setTimeout(()=>{
+
+    if(
+    currentWordIndex >= 59
+    ){
+
+        finishTest();
+
+    }
+    else if(
+
+        currentWordIndex === 19 ||
+
+        currentWordIndex === 39
+
+    ){
+
+        showBlankSlide();
+
+    }
+    else{
+
+        startWord(
+
+            currentWordIndex + 1
+
+        );
+
+    }
+
+},WORD_TIME);
+
+
+}
+function showBlankSlide(){
+
+
+document
+.getElementById(
+"wordScreen"
+)
+.classList
+.remove("active");
+
+document
+.getElementById(
+"blankScreen"
+)
+.classList
+.add("active");
+
+playBeep();
+
+blankTimer = setTimeout(()=>{
+
+    document
+    .getElementById(
+    "blankScreen"
+    )
+    .classList
+    .remove("active");
+
+    startWord(
+
+        currentWordIndex + 1
+
+    );
+
+},15000);
+
+
+}
+
+
+function finishTest(){
+    clearTimeout(wordTimer);
+
+    clearTimeout(blankTimer);
+
+document
+.getElementById("countdownScreen")
+.classList.remove("active");
+
+document
+.getElementById("wordScreen")
+.classList.remove("active");
+
+document
+.getElementById("blankScreen")
+.classList.remove("active");
+
+    document
+    .getElementById(
+        "completionScreen"
+    )
+    .classList
+    .add("active");
+
+}
+
+function endTest(){
+
+    const confirmEnd = confirm(
+
+        "Are you sure you want to end the test?"
+
+    );
+
+    if(!confirmEnd){
+
+        return;
+
+    }
+
+    clearTimeout(wordTimer);
+
+    clearTimeout(blankTimer);
+
+    window.location.replace(
+        "psych.html"
+    );
+
+}
+
+</script>
+
+</body>
+</html>

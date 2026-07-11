@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Manage Psych</title>
+
+<link rel="stylesheet"
+href="../css/admin.css">
+
+<style>
+
+.psych-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(250px,1fr)
+    );
+
+    gap:25px;
+
+    margin-top:30px;
+
+}
+
+.psych-card{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:40px 20px;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    color:#333;
+
+    box-shadow:
+    0 5px 15px
+    rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.psych-card:hover{
+
+    transform:
+    translateY(-5px);
+
+}
+
+.psych-card h2{
+
+    color:var(--olive);
+
+    margin-bottom:10px;
+
+}
+
+.psych-card p{
+
+    font-size:.95rem;
+
+    line-height:1.5;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="dashboard">
+
+<h1>Manage Psych Tests</h1>
+
+<div class="psych-grid">
+
+<a
+href="manage-tat.html"
+class="psych-card">
+
+<h2>TAT</h2>
+
+<p>
+
+Manage Thematic
+Apperception Test Images
+
+</p>
+
+</a>
+
+<a
+href="manage-wat.html"
+class="psych-card">
+
+<h2>WAT</h2>
+
+<p>
+
+Manage Word
+Association Test Words
+
+</p>
+
+</a>
+
+<a
+href="manage-srt.html"
+class="psych-card">
+
+<h2>SRT</h2>
+
+<p>
+
+Manage Situation
+Reaction Test Questions
+
+</p>
+
+</a>
+
+</div>
+
+</div>
+<script src="../js/admin-common.js"></script>
+<script>
+(async function(){
+
+    await requireAdminLogin();
+
+})();
+
+</script>
+</body>
+
+</html>

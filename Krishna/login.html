@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Decode SSB Admin Login</title>
+
+<link rel="stylesheet" href="../css/admin.css">
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+<h1>DECODE SSB ADMIN</h1>
+
+<div class="form-group">
+
+<label>Username</label>
+
+<input
+type="text"
+id="username"
+autocomplete="off">
+
+</div>
+
+<div class="form-group">
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+autocomplete="off">
+
+</div>
+
+<button
+class="btn"
+onclick="login()">
+
+Login
+
+</button>
+
+</div>
+<script src="../js/admin-common.js"></script>
+
+<script>
+
+/* ===========================
+   ALREADY LOGGED IN
+=========================== */
+
+if(isAdminLoggedIn()){
+
+window.location.replace("dashboard.html");
+
+}
+
+/* ===========================
+   ADMIN LOGIN
+=========================== */
+
+async function login(){
+    const loginButton =
+document.querySelector("button");
+
+if(
+!startButtonLoading(
+loginButton,
+"Signing In..."
+)){
+    return;
+}
+
+    const username =
+
+    document
+    .getElementById("username")
+    .value
+    .trim();
+
+    const password =
+
+    document
+    .getElementById("password")
+    .value
+    .trim();
+
+    if(!username || !password){
+
+stopButtonLoading(
+loginButton
+);
+
+alert(
+"Please enter Username and Password."
+);
+
+return;
+
+    }
+
+    try{
+
+        const response =
+
+        await fetch(
+
+            WEB_APP_URL,
+
+            {
+
+                method:"POST",
+
+                body:JSON.stringify({
+
+                    action:"adminLogin",
+
+                    username:username,
+
+                    password:password
+
+                })
+
+            }
+
+        );
+
+        const result =
+
+        await response.json();
+
+        if(result.success){
+finishButtonLoading(
+loginButton,
+"Logged In"
+);
+
+sessionStorage.setItem(
+
+    "adminToken",
+
+    result.token
+
+);
+
+setTimeout(()=>{
+
+    window.location.replace(
+        "dashboard.html"
+    );
+
+},500);
+
+        }
+
+        else{
+            stopButtonLoading(
+loginButton
+);
+
+            alert(
+
+                result.message ||
+
+                "Invalid Username or Password."
+
+            );
+
+        }
+
+    }
+
+    catch(error){
+
+console.error(error);
+
+stopButtonLoading(
+loginButton
+);
+
+alert(
+error.message
+);
+    }
+
+}
+window.addEventListener("pageshow", function(){
+
+    document.getElementById("username").value = "";
+
+    document.getElementById("password").value = "";
+
+    document.getElementById("username").focus();
+
+});
+window.history.replaceState(
+    null,
+    "",
+    window.location.href
+);
+/* ===========================
+   ENTER KEY SUPPORT
+=========================== */
+document
+.addEventListener("keydown",function(event){
+
+    if(event.key==="Enter"){
+
+        event.preventDefault();
+
+        login();
+
+    }
+
+});
+</script>
+</body>
+</html>

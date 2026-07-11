@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Find Buddy - Decode SSB</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div id="main-content" class="show">
+
+<nav>
+
+
+<a href="index.html" class="brand">
+
+    <img src="assets/logo.jpg" alt="Decode SSB">
+
+    <span>DECODE SSB</span>
+
+</a>
+
+<button class="menu-btn" onclick="toggleMenu()">
+    ☰
+</button>
+
+<div class="nav-links" id="navLinks">
+
+    <a href="index.html">Home</a>
+
+    <a href="mock-enrollment.html">
+        Enroll For Mock Interview
+    </a>
+
+    <a href="mock-interviews.html">
+        My Mock Interviews
+    </a>
+
+    <a href="find-buddy.html">
+        Find Buddy
+    </a>
+
+    <a href="contact.html">
+        Contact Us
+    </a>
+
+</div>
+
+
+</nav>
+
+<div class="ticker">
+
+
+<div class="ticker">
+
+    <div
+    class="ticker-content"
+    id="tickerContent">
+
+    Loading updates...
+
+    </div>
+
+</div>
+
+
+</div>
+
+<div class="search-container">
+
+
+<h1>Find Buddy</h1>
+
+<div class="form-group">
+
+    <label>Candidate ID</label>
+
+    <input
+        type="text"
+        id="candidateId"
+        placeholder="Enter Candidate ID"
+        style="text-transform:uppercase;">
+
+</div>
+
+<button
+    class="submit-btn"
+    onclick="findBuddy()">
+
+    Find Buddies
+
+</button>
+
+
+</div>
+
+<div id="results"></div>
+
+
+</div>
+<script src="js/common.js"></script>
+<script>
+
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList.toggle("show");
+
+}
+
+async function findBuddy(){
+
+    const candidateId =
+
+    document
+    .getElementById("candidateId")
+    .value
+    .trim()
+    .toUpperCase();
+
+    if(candidateId === ""){
+
+        alert(
+        "Enter Candidate ID"
+        );
+
+        return;
+
+    }
+
+    document
+    .getElementById("results")
+    .innerHTML =
+    "<div class='no-data'>Loading...</div>";
+
+    try{
+
+        const response =
+        await fetch(
+
+            WEB_APP_URL +
+
+            "?action=findBuddy&candidateId=" +
+
+            encodeURIComponent(candidateId)
+
+        );
+
+        const result =
+        await response.json();
+
+        if(!result.found){
+
+            document
+            .getElementById("results")
+            .innerHTML =
+
+            "<div class='no-data'>Candidate ID not found.</div>";
+
+            return;
+
+        }
+
+        let html = "";
+
+        html += `
+
+        <div class="buddy-info">
+
+        <h2>Your Upcoming SSBs</h2>
+
+        <table>
+
+        <thead>
+
+        <tr>
+
+        <th>Entry Type</th>
+        <th>SSB Center</th>
+        <th>Reporting Date</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        `;
+
+        result.myEnrollments.forEach(enrollment => {
+
+            html += `
+
+            <tr>
+
+            <td>${enrollment.entryType}</td>
+
+            <td>${enrollment.center}</td>
+
+            <td>${enrollment.reportingDate}</td>
+
+            </tr>
+
+            `;
+
+        });
+
+        html += `
+
+        </tbody>
+
+        </table>
+
+        </div>
+
+        `;
+
+        if(result.buddies.length === 0){
+
+            html +=
+
+            "<div class='no-data'>No buddies found.</div>";
+
+        }
+        else{
+
+            html += `
+
+            <div class="buddy-table">
+
+            <h2>Potential Buddies</h2>
+
+            <table>
+
+            <thead>
+
+            <tr>
+
+            <th>Candidate ID</th>
+            <th>Name</th>
+            <th>Entry Type</th>
+            <th>SSB Center</th>
+            <th>Reporting Date</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            `;
+
+            result.buddies.forEach(buddy => {
+
+                html += `
+
+                <tr>
+
+                <td>${buddy.candidateId}</td>
+
+                <td>${buddy.name}</td>
+
+                <td>${buddy.entryType}</td>
+
+                <td>${buddy.center}</td>
+
+                <td>${buddy.reportingDate}</td>
+
+                </tr>
+
+                `;
+
+            });
+
+            html +=
+
+            `</tbody></table></div>`;
+
+        }
+
+        document
+        .getElementById("results")
+        .innerHTML = html;
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        document
+        .getElementById("results")
+        .innerHTML =
+
+        "<div class='no-data'>Unable to load buddies.</div>";
+
+    }
+
+}
+
+let currentPage =
+window.location.pathname
+.split("/")
+.pop();
+
+if(
+currentPage === ""
+||
+currentPage === "/"
+){
+
+currentPage =
+"find-buddy.html";
+
+}
+
+document
+.querySelectorAll(".nav-links a")
+.forEach(link => {
+
+    if(
+    link.getAttribute("href")
+    ===
+    currentPage
+    ){
+
+        link.classList.add("active");
+
+    }
+
+});
+loadTicker();
+
+async function loadTicker(){
+
+try{
+
+const response =
+await fetch(
+
+WEB_APP_URL +
+"?action=getUpdates"
+
+);
+
+const updates =
+await response.json();
+
+if(updates.length === 0){
+
+document
+.getElementById("tickerContent")
+.innerHTML =
+
+"📢 Welcome To Decode SSB";
+
+return;
+
+}
+
+let tickerText = "";
+
+updates.forEach(update => {
+
+tickerText +=
+
+"📢 " +
+update +
+" • ";
+
+});
+
+document
+.getElementById("tickerContent")
+.innerHTML =
+tickerText;
+
+}
+catch(error){
+
+console.error(error);
+
+document
+.getElementById("tickerContent")
+.innerHTML =
+
+"📢 Welcome To Decode SSB";
+
+}
+
+}
+document
+.getElementById("candidateId")
+.addEventListener("keypress",function(event){
+
+    if(event.key==="Enter"){
+
+        findBuddy();
+
+    }
+
+});
+</script>
+
+</body>
+<footer>
+Service Before Self
+</footer>
+
+</html>

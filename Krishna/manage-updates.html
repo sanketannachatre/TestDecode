@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Manage Updates - Decode SSB</title>
+
+<link rel="stylesheet" href="../css/admin.css">
+
+<style>
+
+.update-card{
+
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.update-card p{
+
+    margin-bottom:10px;
+
+}
+
+.modal{
+
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+
+}
+
+.modal-content{
+
+    width:90%;
+    max-width:500px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+
+}
+
+.form-group{
+
+    margin-bottom:15px;
+
+}
+
+.form-group textarea{
+
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    resize:vertical;
+
+}
+
+.add-btn{
+
+    margin-bottom:20px;
+
+}
+
+.active{
+
+    color:#16a34a;
+    font-weight:bold;
+
+}
+
+.inactive{
+
+    color:#d97706;
+    font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h1>Manage Updates</h1>
+
+<button
+class="btn add-btn"
+id="addUpdateBtn"
+onclick="openModal()">
+
+Add Update
+
+</button>
+
+<div id="updatesList">
+
+Loading...
+
+</div>
+
+</div>
+
+<div
+id="updateModal"
+class="modal">
+
+<div class="modal-content">
+
+<h2>Add Update</h2>
+
+<div class="form-group">
+
+<label>Update Text</label>
+
+<textarea
+id="updateText"
+rows="4"></textarea>
+
+</div>
+
+<button
+class="btn"
+id="saveUpdateBtn"
+onclick="saveUpdate(this)">
+
+Save
+
+</button>
+
+<br><br>
+
+<button
+class="btn"
+onclick="closeModal()">
+
+Cancel
+
+</button>
+
+</div>
+
+</div>
+<script src="../js/admin-common.js"></script>
+<script>
+
+
+/* ===========================
+   CHECK LOGIN
+=========================== */
+
+(async function(){
+
+    await requireAdminLogin();
+
+    await loadUpdates();
+
+})();
+
+/* ===========================
+   LOAD UPDATES
+=========================== */
+
+async function loadUpdates(){
+
+try{
+
+const updates =
+await adminGet(
+"getAllUpdates"
+);
+
+let html = "";
+
+updates.forEach(update => {
+
+html += `
+
+<div class="update-card">
+
+<p>
+
+${update.updateText}
+
+</p>
+
+<p>
+
+Status:
+
+<span class="${
+update.active === "YES"
+? "active"
+: "inactive"
+}">
+
+${update.active}
+
+</span>
+
+</p>
+
+<button
+class="btn"
+onclick="toggleUpdate(this,${update.rowNumber})">
+
+${
+update.active === "YES"
+? "Disable"
+: "Enable"
+}
+
+</button>
+
+<button
+class="btn"
+style="margin-top:10px;"
+onclick="deleteUpdate(this,${update.rowNumber})">
+
+Delete
+
+</button>
+
+</div>
+
+`;
+
+});
+
+document
+.getElementById("updatesList")
+.innerHTML =
+html;
+
+}
+catch(error){
+
+console.error(error);
+
+}
+
+}
+
+/* ===========================
+   MODAL
+=========================== */
+
+function openModal(){
+
+document
+.getElementById("updateText")
+.value = "";
+
+const saveButton =
+document.querySelector(
+"#updateModal .btn"
+);
+
+stopButtonLoading(
+saveButton
+);
+
+document
+.getElementById("updateModal")
+.style.display =
+"flex";
+
+}
+
+function closeModal(){
+
+document
+.getElementById("updateModal")
+.style.display =
+"none";
+
+}
+
+/* ===========================
+   SAVE UPDATE
+=========================== */
+
+async function saveUpdate(button){
+
+const updateText =
+
+document
+.getElementById("updateText")
+.value
+.trim();
+
+if(updateText===""){
+
+alert(
+"Enter update text."
+);
+
+return;
+
+}
+
+if(
+
+!startButtonLoading(
+button,
+"Saving..."
+)
+
+){
+
+return;
+
+}
+
+try{
+
+const result =
+await adminPost({
+
+action:"saveUpdate",
+
+updateText:updateText
+
+});
+
+if(!result){
+
+stopButtonLoading(
+button
+);
+
+return;
+
+}
+
+if(result.success){
+
+finishButtonLoading(
+button,
+"Saved",
+false
+);
+
+closeModal();
+
+await loadUpdates();
+
+}
+else{
+
+stopButtonLoading(
+button
+);
+
+alert(
+
+result.message ||
+
+"Unable to save update."
+
+);
+
+}
+
+}
+catch(error){
+
+console.error(error);
+
+stopButtonLoading(
+button
+);
+
+alert(
+"Server Error"
+);
+
+}
+
+}
+
+/* ===========================
+   TOGGLE UPDATE
+=========================== */
+
+async function toggleUpdate(button,rowNumber){
+
+if(
+
+!startButtonLoading(
+
+button,
+
+"Updating..."
+
+)
+
+){
+
+return;
+
+}
+
+try{
+
+const result =
+await adminPost({
+
+action:"toggleUpdate",
+
+rowNumber:rowNumber
+
+});
+
+if(!result){
+
+stopButtonLoading(
+button
+);
+
+return;
+
+}
+
+if(result.success){
+
+finishButtonLoading(
+button,
+"Updated"
+);
+
+loadUpdates();
+
+}
+else{
+
+stopButtonLoading(
+button
+);
+
+alert(
+
+result.message ||
+
+"Unable to update."
+
+);
+
+}
+
+}
+catch(error){
+
+console.error(error);
+
+stopButtonLoading(
+button
+);
+
+alert(
+"Server Error"
+);
+
+}
+
+}
+
+/* ===========================
+   DELETE UPDATE
+=========================== */
+
+async function deleteUpdate(button,rowNumber){
+
+const confirmDelete =
+confirm(
+"Delete this update?"
+);
+
+if(!confirmDelete){
+
+return;
+
+}
+
+if(
+
+!startButtonLoading(
+
+button,
+
+"Deleting..."
+
+)
+
+){
+
+return;
+
+}
+
+try{
+
+const result =
+await adminPost({
+
+action:"deleteUpdate",
+
+rowNumber:rowNumber
+
+});
+
+if(!result){
+
+stopButtonLoading(
+button
+);
+
+return;
+
+}
+
+if(result.success){
+
+finishButtonLoading(
+button,
+"Deleted"
+);
+
+loadUpdates();
+
+}
+else{
+
+stopButtonLoading(
+button
+);
+
+alert(
+
+result.message ||
+
+"Unable to delete."
+
+);
+
+}
+
+}
+catch(error){
+
+console.error(error);
+
+stopButtonLoading(
+button
+);
+
+alert(
+"Server Error"
+);
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

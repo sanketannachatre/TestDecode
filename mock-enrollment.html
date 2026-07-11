@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Enroll For Mock Interview - Decode SSB</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.form-container{
+
+    width:90%;
+    max-width:700px;
+
+    margin:40px auto;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.form-container h1{
+
+    text-align:center;
+
+    color:var(--olive);
+
+    margin-bottom:25px;
+
+}
+
+.form-group{
+
+    margin-bottom:20px;
+
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+}
+
+.form-group input,
+.form-group select{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+}
+
+.submit-btn{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:var(--olive);
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+.submit-btn:hover{
+
+    background:var(--gold);
+    color:black;
+
+}
+
+.success-card{
+
+    display:none;
+
+    width:90%;
+    max-width:700px;
+
+    margin:50px auto;
+
+    background:#28a745;
+
+    color:white;
+
+    text-align:center;
+
+    padding:35px;
+
+    border-radius:15px;
+
+}
+
+.success-card h2{
+
+    margin-bottom:15px;
+
+}
+
+.success-card p{
+
+    margin-top:10px;
+
+}
+
+.candidate-id{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    margin-top:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="main-content" class="show">
+
+<nav>
+
+<a href="index.html" class="brand">
+
+    <img src="assets/logo.jpg" alt="Decode SSB">
+
+    <span>DECODE SSB</span>
+
+</a>
+
+    <button class="menu-btn" onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="index.html">Home</a>
+
+        <a href="mock-enrollment.html">
+            Enroll For Mock Interview
+        </a>
+
+        <a href="mock-interviews.html">
+            My Mock Interviews
+        </a>
+
+        <a href="find-buddy.html">
+            Find Buddy
+        </a>
+
+        <a href="contact.html">
+            Contact Us
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="ticker">
+
+<div class="ticker">
+
+    <div
+    class="ticker-content"
+    id="tickerContent">
+
+    Loading updates...
+
+    </div>
+
+</div>
+
+</div>
+
+<form
+id="enrollmentForm"
+class="form-container">
+
+<h1>Enroll For Mock Interview</h1>
+
+<div class="form-group">
+
+<label>Candidate ID</label>
+
+<input
+type="text"
+id="candidateId"
+style="text-transform:uppercase;"
+required>
+
+</div>
+
+<button
+type="button"
+class="submit-btn"
+id="verifyBtn">
+
+Verify Candidate
+
+</button>
+
+<br><br>
+
+<div
+id="candidateInfo"
+style="display:none;">
+
+<div class="form-group">
+
+<label>Name</label>
+
+<input
+type="text"
+id="candidateName"
+readonly>
+
+</div>
+
+<div class="form-group">
+
+<label>Contact Number</label>
+
+<input
+type="text"
+id="candidateContact"
+readonly>
+
+</div>
+
+</div>
+
+<div class="form-group">
+
+<label>Service</label>
+
+<select id="service" required>
+
+<option value="">
+Select Service
+</option>
+
+<option>ARMY</option>
+<option>NAVY</option>
+<option>AIR FORCE</option>
+<option>COAST GUARD</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Entry Type</label>
+
+<select id="entryType" required>
+
+<option value="">
+Select Entry Type
+</option>
+
+<option>NDA</option>
+<option>10+2 TECH</option>
+<option>CDSE</option>
+<option>NCC</option>
+<option>AFCAT</option>
+<option>SSC TECH/IT</option>
+<option>TGC</option>
+<option>JAG</option>
+<option>SERVICE ENTRY</option>
+<option>CGCAT</option>
+<option>OTHER</option>
+
+</select>
+
+</div>
+
+<div
+class="form-group"
+id="otherEntryDiv"
+style="display:none;">
+
+<label>
+Enter Entry Type
+</label>
+
+<input
+type="text"
+id="otherEntry">
+
+</div>
+
+<div class="form-group">
+
+<label>SSB Center</label>
+
+<select id="ssbCenter" required>
+
+<option value="">
+Select SSB Center
+</option>
+
+<option>SCE PRAYAGRAJ</option>
+<option>SCN JALANDHAR</option>
+<option>SCC BHOPAL</option>
+<option>SCS BANGALORE</option>
+<option>AFSB DEHRADUN</option>
+<option>AFSB VARANASI</option>
+<option>AFSB GUWAHATI</option>
+<option>AFSB MYSORE</option>
+<option>NSB KOLKATA</option>
+<option>NSB VISAKHAPATNAM</option>
+<option>NSB COIMBATORE</option>
+<option>NSB NOIDA</option>
+<option>OTHER</option>
+
+</select>
+
+</div>
+
+<div
+class="form-group"
+id="otherCenterDiv"
+style="display:none;">
+
+<label>
+Enter SSB Center
+</label>
+
+<input
+type="text"
+id="otherCenter">
+
+</div>
+
+<div class="form-group">
+
+<label>Reporting Date</label>
+
+<input
+type="date"
+id="reportingDate"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Attempt Number</label>
+
+<input
+type="number"
+id="attemptNo"
+min="0"
+required>
+
+</div>
+
+<button
+type="submit"
+class="submit-btn">
+
+Enroll For Mock Interview
+
+</button>
+
+</form>
+
+<div
+id="successCard"
+class="success-card">
+
+<h2>
+✓ Enrollment Successful
+</h2>
+
+<p>
+Your mock interview will be scheduled shortly.
+</p>
+
+<div
+id="successCandidate"
+class="candidate-id">
+</div>
+
+</div>
+
+<footer id="footer">
+Service Before Self
+</footer>
+
+</div>
+<script src="js/common.js"></script>
+<script>
+
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList.toggle("show");
+
+}
+
+/* OTHER ENTRY */
+
+document
+.getElementById("entryType")
+.addEventListener("change",function(){
+
+document
+.getElementById("otherEntryDiv")
+.style.display =
+
+this.value === "OTHER"
+? "block"
+: "none";
+
+});
+
+/* OTHER CENTER */
+
+document
+.getElementById("ssbCenter")
+.addEventListener("change",function(){
+
+document
+.getElementById("otherCenterDiv")
+.style.display =
+
+this.value === "OTHER"
+? "block"
+: "none";
+
+});
+/* RESET VERIFIED CANDIDATE WHEN ID CHANGES */
+
+document
+.getElementById("candidateId")
+.addEventListener("input", function(){
+
+    document
+    .getElementById("candidateInfo")
+    .style.display = "none";
+
+    document
+    .getElementById("candidateName")
+    .value = "";
+
+    document
+    .getElementById("candidateContact")
+    .value = "";
+
+});
+/* VERIFY CANDIDATE */
+
+document
+.getElementById("verifyBtn")
+.addEventListener(
+"click",
+async function(){
+
+const button =
+document.getElementById(
+"verifyBtn"
+);
+
+if(
+!startButtonLoading(
+button,
+"Verifying..."
+)){
+    return;
+}
+
+const candidateId =
+document
+.getElementById("candidateId")
+.value
+.trim()
+.toUpperCase();
+
+/* Hide previous verification */
+
+document
+.getElementById("candidateInfo")
+.style.display =
+"none";
+
+if(candidateId === ""){
+
+stopButtonLoading(button);
+
+    alert(
+    "Enter Candidate ID"
+    );
+
+    return;
+
+}
+
+try{
+
+const response =
+await fetch(
+
+WEB_APP_URL +
+
+"?action=verifyCandidate&candidateId=" +
+
+encodeURIComponent(candidateId)
+
+);
+
+const result =
+await response.json();
+
+if(result.found){
+
+    document
+    .getElementById("candidateInfo")
+    .style.display =
+    "block";
+
+    document
+    .getElementById("candidateName")
+    .value =
+    result.name;
+
+    document
+    .getElementById("candidateContact")
+    .value =
+    result.contact;
+
+  
+finishButtonLoading(
+button,
+"Verified"
+);
+
+}
+else{
+
+    button.disabled = false;
+
+    button.innerHTML =
+    "Verify Candidate";
+
+    alert(
+    "Candidate ID not found."
+    );
+
+}
+
+}
+catch(error){
+
+    console.error(error);
+
+    button.disabled = false;
+
+    button.innerHTML =
+    "Verify Candidate";
+
+
+    alert(
+    "Unable to verify candidate."
+    );
+
+}
+
+});
+/* SUBMIT */
+
+document
+.getElementById("enrollmentForm")
+.addEventListener(
+"submit",
+async function(e){
+
+e.preventDefault();
+const enrollButton =
+document.querySelector(
+"#enrollmentForm button[type='submit']"
+);
+
+const originalText =
+enrollButton.innerHTML;
+
+if(
+!startButtonLoading(
+enrollButton,
+"Enrolling..."
+)){
+    return;
+}
+if(
+document
+.getElementById("candidateName")
+.value === ""
+){
+
+    stopButtonLoading(
+enrollButton
+);
+    alert(
+    "Please verify Candidate ID first."
+    );
+
+    return;
+
+}
+
+const selectedEntry =
+document.getElementById("entryType").value;
+
+const selectedCenter =
+document.getElementById("ssbCenter").value;
+
+const data = {
+
+    action:
+    "enrollMock",
+
+    candidateId:
+    document
+    .getElementById("candidateId")
+    .value
+    .trim()
+    .toUpperCase(),
+
+    service:
+    document
+    .getElementById("service")
+    .value
+    .toUpperCase(),
+
+    entryType:
+    (
+        selectedEntry === "OTHER"
+        ?
+        document
+        .getElementById("otherEntry")
+        .value
+        :
+        selectedEntry
+    ).toUpperCase(),
+
+    ssbCenter:
+    (
+        selectedCenter === "OTHER"
+        ?
+        document
+        .getElementById("otherCenter")
+        .value
+        :
+        selectedCenter
+    ).toUpperCase(),
+
+    reportingDate:
+    document
+    .getElementById("reportingDate")
+    .value,
+
+    attemptNo:
+    document
+    .getElementById("attemptNo")
+    .value
+
+};
+
+try{
+
+const response =
+await fetch(
+WEB_APP_URL,
+{
+    method:"POST",
+    body:JSON.stringify(data)
+}
+);
+
+const result =
+await response.json();
+
+if(result.success){
+finishButtonLoading(
+enrollButton,
+"Enrolled"
+);
+
+setTimeout(()=>{
+
+    document
+    .getElementById("enrollmentForm")
+    .style.display =
+    "none";
+
+    document
+    .getElementById("successCard")
+    .style.display =
+    "block";
+
+    document
+    .getElementById("footer")
+    .style.display =
+    "none";
+
+    document
+    .getElementById("successCandidate")
+    .innerHTML =
+
+    data.candidateId +
+    "<br>" +
+    document
+    .getElementById("candidateName")
+    .value;
+
+},500);
+}
+else{
+
+    enrollButton.disabled = false;
+
+    enrollButton.innerHTML =
+    originalText;
+
+    alert(
+    result.message
+    );
+
+}
+
+}
+catch(error){
+
+    console.error(error);
+
+    enrollButton.disabled = false;
+
+    enrollButton.innerHTML =
+    originalText;
+
+    alert(
+    "Unable to enroll candidate."
+    );
+
+}
+
+});
+
+
+let currentPage =
+window.location.pathname
+.split("/")
+.pop();
+
+if(
+currentPage === ""
+||
+currentPage === "/"
+){
+
+currentPage =
+"index.html";
+
+}
+
+document
+.querySelectorAll(".nav-links a")
+.forEach(link => {
+
+    const href =
+    link.getAttribute("href");
+
+    if(href === currentPage){
+
+        link.classList.add("active");
+
+    }
+
+});
+loadTicker();
+
+async function loadTicker(){
+
+try{
+
+const response =
+await fetch(
+
+WEB_APP_URL +
+"?action=getUpdates"
+
+);
+
+const updates =
+await response.json();
+
+if(updates.length === 0){
+
+document
+.getElementById("tickerContent")
+.innerHTML =
+
+"📢 Welcome To Decode SSB";
+
+return;
+
+}
+
+let tickerText = "";
+
+updates.forEach(update => {
+
+tickerText +=
+
+"📢 " +
+update +
+" • ";
+
+});
+
+document
+.getElementById("tickerContent")
+.innerHTML =
+tickerText;
+
+}
+catch(error){
+
+console.error(error);
+
+document
+.getElementById("tickerContent")
+.innerHTML =
+
+"📢 Welcome To Decode SSB";
+
+}
+
+}
+document
+.getElementById("candidateId")
+.addEventListener("keypress",function(event){
+
+    if(event.key==="Enter"){
+
+        document
+        .getElementById("verifyBtn")
+        .click();
+
+    }
+
+});
+</script>
+</body>
+</html>

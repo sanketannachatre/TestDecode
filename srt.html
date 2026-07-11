@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>SRT Practice</title>
+
+<style>
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+
+}
+
+body{
+
+    background:#f4f6f1;
+    color:#333;
+
+}
+
+/* ========================= */
+/* Screens */
+/* ========================= */
+
+.screen{
+
+    display:none;
+
+    min-height:100vh;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+
+}
+
+.screen.active{
+
+    display:flex;
+
+}
+
+/* ========================= */
+/* Cards */
+/* ========================= */
+
+.card{
+
+    width:100%;
+    max-width:900px;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+}
+
+.card h1{
+
+    color:#556B2F;
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+}
+
+.card ul{
+
+    margin-left:20px;
+
+    line-height:2;
+
+    font-size:18px;
+
+}
+
+.card li{
+
+    margin-bottom:8px;
+
+}
+
+/* ========================= */
+/* Buttons */
+/* ========================= */
+
+.btn{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:14px 28px;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    transition:.25s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.btn-primary{
+
+    background:#556B2F;
+
+    color:white;
+
+    display:block;
+
+    margin:30px auto 0;
+
+}
+
+.btn-primary:hover{
+
+    background:#465824;
+
+}
+
+.btn-secondary{
+
+    background:#556B2F;
+
+    color:white;
+
+}
+
+.btn-secondary:hover{
+
+    background:#465824;
+
+}
+
+.btn-danger{
+
+    background:#c62828;
+
+    color:white;
+
+}
+
+.btn-danger:hover{
+
+    background:#a61f1f;
+
+}
+
+/* ========================= */
+/* Countdown */
+/* ========================= */
+
+.countdown-number{
+
+    font-size:140px;
+
+    color:#556B2F;
+
+    font-weight:bold;
+
+}
+
+/* ========================= */
+/* Test Container */
+/* ========================= */
+
+.test-container{
+
+    width:100%;
+    max-width:1100px;
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+}
+
+/* ========================= */
+/* Header */
+/* ========================= */
+
+.test-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.situation-label{
+
+    font-size:26px;
+
+    font-weight:bold;
+
+    color:#556B2F;
+
+}
+
+.timer{
+
+    background:#556B2F;
+
+    color:white;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    min-width:140px;
+
+    text-align:center;
+
+}
+
+/* ========================= */
+/* Situation Box */
+/* ========================= */
+
+.situation-box{
+
+    height:150px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    border:2px solid #556B2F;
+
+    border-radius:12px;
+
+    background:#f8fbf4;
+
+    padding:20px;
+
+    margin-bottom:25px;
+
+    font-size:22px;
+
+    line-height:1.8;
+
+    font-weight:600;
+
+}
+
+/* ========================= */
+/* Answer Box */
+/* ========================= */
+
+.answer-box{
+
+    width:100%;
+
+    height:220px;
+
+    resize:none;
+
+    padding:18px;
+
+    font-size:17px;
+
+    line-height:1.8;
+
+    border-radius:12px;
+
+    border:1px solid #bbb;
+
+    outline:none;
+
+    margin-bottom:25px;
+
+}
+
+.answer-box:focus{
+
+    border-color:#556B2F;
+
+}
+
+/* ========================= */
+/* Navigation */
+/* ========================= */
+
+.navigation{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    margin-bottom:25px;
+
+}
+
+.navigation .btn{
+
+    flex:1;
+
+}
+
+/* ========================= */
+/* Progress */
+/* ========================= */
+
+.progress-section{
+
+    margin-bottom:25px;
+
+}
+
+.progress-info{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:10px;
+
+    font-weight:bold;
+
+}
+
+.progress-bar{
+
+    width:100%;
+
+    height:18px;
+
+    background:#ddd;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+}
+
+.progress-fill{
+
+    width:0%;
+
+    height:100%;
+
+    background:#556B2F;
+
+    transition:.3s;
+
+}
+
+/* ========================= */
+/* Completion */
+/* ========================= */
+
+.completion-icon{
+
+    font-size:80px;
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+.completion-title{
+
+    color:#556B2F;
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+.completion-message{
+
+    text-align:center;
+
+    font-size:20px;
+
+    line-height:1.8;
+
+    color:#444;
+
+    margin-bottom:30px;
+
+    width:100%;
+
+}
+
+#completionScreen .card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ========================= */
+/* Responsive */
+/* ========================= */
+
+@media(max-width:768px){
+
+.screen{
+
+    padding:15px;
+
+}
+
+.card{
+
+    padding:25px;
+
+}
+
+.card h1{
+
+    font-size:28px;
+
+}
+
+.card ul{
+
+    font-size:16px;
+
+    line-height:1.8;
+
+}
+
+.countdown-number{
+
+    font-size:90px;
+
+}
+
+.test-container{
+
+    padding:20px;
+
+}
+
+.test-header{
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.situation-label{
+
+    font-size:22px;
+
+    text-align:center;
+
+}
+
+.timer{
+
+    width:100%;
+
+}
+
+.situation-box{
+
+    height:170px;
+
+    font-size:18px;
+
+    line-height:1.6;
+
+    padding:15px;
+
+}
+
+.answer-box{
+
+    height:180px;
+
+    font-size:16px;
+
+}
+
+.navigation{
+
+    flex-direction:column;
+
+}
+
+.navigation .btn{
+
+    width:100%;
+
+}
+
+.progress-info{
+
+    font-size:15px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.card{
+
+    padding:18px;
+
+}
+
+.card h1{
+
+    font-size:24px;
+
+}
+
+.card ul{
+
+    font-size:15px;
+
+}
+
+.situation-box{
+
+    font-size:16px;
+
+    height:180px;
+
+}
+
+.answer-box{
+
+    height:160px;
+
+    font-size:15px;
+
+}
+
+.btn{
+
+    font-size:15px;
+
+    padding:12px;
+
+}
+
+.timer{
+
+    font-size:20px;
+
+}
+
+}
+</style>
+</head>
+<body>
+
+<!-- ========================= -->
+<!-- Instructions Screen -->
+<!-- ========================= -->
+
+<div
+id="instructionScreen"
+class="screen active">
+
+    <div class="card">
+
+        <h1>
+
+            Situation Reaction Test
+
+        </h1>
+
+        <ul>
+
+            <li>
+                You will be presented with <b>60 situations</b>.
+            </li>
+
+            <li>
+                You will have <b>30 minutes</b> to complete the test.
+            </li>
+
+            <li>
+                Read each situation carefully and write your natural response.
+            </li>
+
+            <li>
+                Keep your responses brief and practical.
+            </li>
+
+            <li>
+                You may move to the previous or next situation anytime.
+            </li>
+
+            <li>
+                Attempt as many situations as possible before time expires.
+            </li>
+
+            <li>
+                The test will automatically end after 30 minutes.
+            </li>
+
+        </ul>
+        <div class="good-luck">
+
+            Good Luck!
+
+        </div>
+        <button
+        id="startButton"
+        class="btn btn-primary"
+        onclick="startCountdown()">
+
+            Start SRT Practice
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- Countdown Screen -->
+<!-- ========================= -->
+
+<div
+id="countdownScreen"
+class="screen">
+
+    <div
+    id="countdownNumber"
+    class="countdown-number">
+
+        10
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- Test Screen -->
+<!-- ========================= -->
+
+<div
+id="testScreen"
+class="screen">
+
+    <div class="test-container">
+
+        <!-- Header -->
+
+        <div class="test-header">
+
+            <div
+            id="situationLabel"
+            class="situation-label">
+
+                Situation 1 / 60
+
+            </div>
+
+            <div
+            id="timer"
+            class="timer">
+
+                30:00
+
+            </div>
+
+        </div>
+
+        <!-- Situation -->
+
+        <div
+        id="situationBox"
+        class="situation-box">
+
+            Situation will appear here...
+
+        </div>
+
+    
+        <!-- Navigation -->
+
+        <div class="navigation">
+
+            <button
+
+            class="btn btn-secondary"
+
+            onclick="previousSituation()">
+
+                ◀ Previous
+
+            </button>
+
+            <button
+
+            class="btn btn-secondary"
+
+            onclick="nextSituation()">
+
+                Next ▶
+
+            </button>
+
+        </div>
+
+        <!-- Progress -->
+
+        
+
+        <!-- End Button -->
+
+        <button
+
+        class="btn btn-danger"
+
+        onclick="endTest()">
+
+            End Test
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- Completion Screen -->
+<!-- ========================= -->
+
+<div id="completionScreen" class="screen">
+
+    <div class="card">
+
+        <div class="completion-icon">
+
+            ✅
+
+        </div>
+
+        <h1 class="completion-title">
+
+            SRT Practice Completed
+
+        </h1>
+
+        <p class="completion-message">
+
+            You have successfully completed the
+            <br>
+            Situation Reaction Test.
+
+        </p>
+
+<button
+class="btn"
+onclick="window.location.replace('psych.html')">
+
+            Return to Psychology Module
+
+        </button>
+
+    </div>
+
+</div>
+<script src="js/common.js"></script>
+<script>
+
+const TOTAL_SITUATIONS = 60;
+
+let selectedSituations = [];
+
+let currentSituation = 0;
+
+let totalSeconds = 30 * 60;
+
+let timerInterval = null;
+
+
+/* ========================= */
+/* Start Countdown */
+/* ========================= */
+
+async function startCountdown(){
+
+    if(document.documentElement.requestFullscreen){
+
+        document.documentElement
+        .requestFullscreen()
+        .catch(()=>{});
+
+    }
+
+    const button =
+    document.getElementById(
+    "startButton"
+    );
+
+    button.disabled = true;
+
+    button.innerText =
+    "Loading Situations...";
+
+    try{
+
+        await loadSituations();
+
+    }
+
+    catch(error){
+
+        alert(error.message);
+
+        button.disabled = false;
+
+        button.innerText =
+        "Start SRT Practice";
+
+        return;
+
+    }
+
+    document
+    .getElementById(
+    "instructionScreen"
+    )
+    .classList
+    .remove("active");
+
+    document
+    .getElementById(
+    "countdownScreen"
+    )
+    .classList
+    .add("active");
+
+    let count = 10;
+
+    const display =
+    document.getElementById(
+    "countdownNumber"
+    );
+
+    display.innerText =
+    count;
+
+    const interval =
+
+    setInterval(()=>{
+
+        count--;
+
+        display.innerText =
+        count;
+
+        if(count<=0){
+
+            clearInterval(interval);
+
+            playBeep();
+
+            startTest();
+
+        }
+
+    },1000);
+
+}
+
+
+/* ========================= */
+/* Load Situations */
+/* ========================= */
+
+async function loadSituations(){
+
+    const response =
+
+    await fetch(
+
+        WEB_APP_URL +
+
+        "?action=getSRT"
+
+    );
+
+    const list =
+
+    await response.json();
+
+    if(list.length < TOTAL_SITUATIONS){
+
+        throw new Error(
+
+            "Minimum 60 situations are required."
+
+        );
+
+    }
+
+    shuffle(list);
+
+    selectedSituations =
+
+    list.slice(
+
+        0,
+
+        TOTAL_SITUATIONS
+
+    );
+
+}
+
+
+/* ========================= */
+/* Shuffle */
+/* ========================= */
+
+function shuffle(array){
+
+    for(
+
+        let i=array.length-1;
+
+        i>0;
+
+        i--
+
+    ){
+
+        const j =
+
+        Math.floor(
+
+            Math.random()
+
+            *
+
+            (i+1)
+
+        );
+
+        [
+
+            array[i],
+
+            array[j]
+
+        ]=[
+
+            array[j],
+
+            array[i]
+
+        ];
+
+    }
+
+}
+
+
+/* ========================= */
+/* Start Test */
+/* ========================= */
+
+function startTest(){
+
+    document
+    .getElementById(
+    "countdownScreen"
+    )
+    .classList
+    .remove("active");
+
+    document
+    .getElementById(
+    "testScreen"
+    )
+    .classList
+    .add("active");
+
+    currentSituation = 0;
+
+    totalSeconds = 30*60;
+
+    startTimer();
+
+    showSituation(0);
+
+}
+
+
+/* ========================= */
+/* Timer */
+/* ========================= */
+
+function startTimer(){
+
+    updateTimer();
+
+    timerInterval =
+
+    setInterval(()=>{
+
+        totalSeconds--;
+
+        updateTimer();
+
+        if(totalSeconds<=0){
+
+            clearInterval(
+            timerInterval
+            );
+
+            finishTest();
+
+        }
+
+    },1000);
+
+}
+
+
+/* ========================= */
+/* Update Timer */
+/* ========================= */
+
+function updateTimer(){
+
+    const minutes =
+
+    Math.floor(
+
+        totalSeconds/60
+
+    );
+
+    const seconds =
+
+    totalSeconds%60;
+
+    const timer =
+
+    document.getElementById(
+    "timer"
+    );
+
+    timer.innerText =
+
+    String(minutes)
+
+    .padStart(2,"0")
+
+    +
+
+    ":"
+
+    +
+
+    String(seconds)
+
+    .padStart(2,"0");
+
+    if(totalSeconds<=300){
+
+        timer.style.background =
+        "#f57c00";
+
+    }
+
+    if(totalSeconds<=60){
+
+        timer.style.background =
+        "#c62828";
+
+    }
+
+}
+
+
+/* ========================= */
+/* Beep */
+/* ========================= */
+
+function playBeep(){
+
+    const audio =
+
+    new(
+
+        window.AudioContext ||
+
+        window.webkitAudioContext
+
+    )();
+
+    const osc =
+
+    audio.createOscillator();
+
+    const gain =
+
+    audio.createGain();
+
+    osc.connect(gain);
+
+    gain.connect(audio.destination);
+
+    osc.frequency.value = 800;
+
+    gain.gain.setValueAtTime(
+
+        0.2,
+
+        audio.currentTime
+
+    );
+
+    osc.start();
+
+    osc.stop(
+
+        audio.currentTime + 0.3
+
+    );
+
+}
+/* ========================= */
+/* Show Situation */
+/* ========================= */
+
+function showSituation(index){
+
+    currentSituation = index;
+
+    document
+    .getElementById(
+    "situationLabel"
+    )
+    .innerText =
+
+    "Situation " +
+
+    (index + 1) +
+
+    " / " +
+
+    TOTAL_SITUATIONS;
+
+    document
+    .getElementById(
+    "situationBox"
+    )
+    .innerText =
+
+    selectedSituations[index].situation;
+
+}
+
+
+/* ========================= */
+/* Next */
+/* ========================= */
+
+function nextSituation(){
+
+    if(currentSituation < TOTAL_SITUATIONS - 1){
+
+        showSituation(
+            currentSituation + 1
+        );
+
+    }
+
+}
+
+
+/* ========================= */
+/* Previous */
+/* ========================= */
+
+function previousSituation(){
+
+    if(currentSituation > 0){
+
+        showSituation(
+            currentSituation - 1
+        );
+
+    }
+
+}
+
+
+/* ========================= */
+/* Keyboard Navigation */
+/* ========================= */
+
+document.addEventListener(
+
+    "keydown",
+
+    function(event){
+
+        if(
+
+            !document
+            .getElementById(
+            "testScreen"
+            )
+            .classList
+            .contains("active")
+
+        ){
+
+            return;
+
+        }
+
+        if(event.key === "ArrowRight"){
+
+            nextSituation();
+
+        }
+
+        if(event.key === "ArrowLeft"){
+
+            previousSituation();
+
+        }
+
+    }
+
+);
+
+
+/* ========================= */
+/* Finish Test */
+/* ========================= */
+
+function finishTest(){
+
+    clearInterval(timerInterval);
+
+
+
+    document
+    .getElementById(
+        "testScreen"
+    )
+    .classList
+    .remove("active");
+
+    document
+    .getElementById(
+        "completionScreen"
+    )
+    .classList
+    .add("active");
+
+}
+
+
+/* ========================= */
+/* End Test */
+/* ========================= */
+
+function endTest(){
+
+    if(
+
+        confirm(
+
+        "Are you sure you want to end the test?"
+
+        )
+
+    ){
+
+        clearInterval(timerInterval);
+
+        window.location.replace(
+            "psych.html"
+        );
+
+    }
+
+}
+
+</script>
+</body>
+
+</html>

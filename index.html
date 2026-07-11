@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Decode SSB</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="home">
+
+<div id="splash-screen">
+
+    <div class="quote-container">
+
+        <h1 class="sanskrit">
+            कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।
+            <br>
+            मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥
+        </h1>
+
+        <p class="translation">
+            You have the right to perform your duty,
+            but not to the fruits of your actions.
+        </p>
+
+    </div>
+
+</div>
+
+<div id="main-content">
+
+<nav>
+
+<a href="index.html" class="brand">
+
+    <img src="assets/logo.jpg" alt="Decode SSB">
+
+    <span>DECODE SSB</span>
+
+</a>
+
+    <button class="menu-btn" onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="index.html">Home</a>
+
+        <a href="mock-enrollment.html">
+            Enroll For Mock Interview
+        </a>
+
+        <a href="mock-interviews.html">
+            My Mock Interviews
+        </a>
+
+        <a href="find-buddy.html">
+            Find Buddy
+        </a>
+
+        <a href="contact.html">
+            Contact Us
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="ticker">
+
+    <div
+    class="ticker-content"
+    id="tickerContent">
+
+    Loading updates...
+
+</div>
+
+</div>
+
+<div class="container">
+
+<section class="hero">
+
+    <img
+        src="assets/logo.jpg"
+        class="hero-logo"
+        alt="Decode SSB">
+
+    <h1>DECODE SSB</h1>
+
+    <h3>GRIT • GUIDANCE • GOAL</h3>
+
+    <p>
+        Decode your path to recommendation.
+    </p>
+
+</section>
+
+<section class="cards">
+
+    <a
+    href="psych.html"
+    class="card card-link">
+
+        <h2>Psychology</h2>
+
+        <p>
+            WAT, TAT, SRT and Self Description
+            guidance and practice.
+        </p>
+
+    </a>
+
+    <a
+    href="gto.html"
+    class="card card-link">
+
+        <h2>GTO</h2>
+
+        <p>
+            Group Planning Exercise, PGT,
+            HGT, Command Task and
+            obstacles guidance.
+        </p>
+
+ </a>
+
+    <a
+    href="my-interviews.html"
+    class="card card-link">
+
+        <h2>Interview</h2>
+
+        <p>
+            Personal Interview preparation,
+            personality assessment and
+            feedback.
+        </p>
+
+    </a>
+
+</section>
+
+</div>
+<footer>
+
+    Service Before Self
+
+</footer>
+<script src="js/common.js"></script>
+<script>
+
+function toggleMenu(){
+
+    document
+      .getElementById("navLinks")
+      .classList.toggle("show");
+
+}
+
+window.addEventListener("load", function () {
+
+    const introShown =
+        sessionStorage.getItem("introShown");
+
+    if (introShown) {
+
+        document.getElementById("splash-screen")
+                .style.display = "none";
+
+        document.getElementById("main-content")
+                .classList.add("show");
+
+        return;
+    }
+
+    sessionStorage.setItem(
+        "introShown",
+        "true"
+    );
+
+    setTimeout(function () {
+
+        document.getElementById("splash-screen")
+                .style.opacity = "0";
+
+        document.getElementById("main-content")
+                .classList.add("show");
+
+        setTimeout(function () {
+
+            document.getElementById("splash-screen")
+                    .style.display = "none";
+
+        }, 800);
+
+    }, 1800);
+
+});
+
+</script>
+
+</body>
+</html>
+<script>
+
+function toggleMenu(){
+
+    document
+      .getElementById("navLinks")
+      .classList.toggle("show");
+
+}
+
+</script>
+<script>
+
+let currentPage =
+window.location.pathname
+.split("/")
+.pop();
+
+if(
+currentPage === ""
+||
+currentPage === "/"
+){
+
+currentPage =
+"index.html";
+
+}
+
+document
+.querySelectorAll(".nav-links a")
+.forEach(link => {
+
+    const href =
+    link.getAttribute("href");
+
+    if(href === currentPage){
+
+        link.classList.add("active");
+
+    }
+
+});
+loadTicker();
+
+async function loadTicker(){
+
+try{
+
+const response =
+await fetch(
+
+WEB_APP_URL +
+"?action=getUpdates"
+
+);
+
+const updates =
+await response.json();
+
+if(updates.length === 0){
+
+document
+.getElementById("tickerContent")
+.innerHTML =
+
+"📢 Welcome To Decode SSB";
+
+return;
+
+}
+
+let tickerText = "";
+
+updates.forEach(update => {
+
+tickerText +=
+
+"📢 " +
+update +
+" • ";
+
+});
+
+document
+.getElementById("tickerContent")
+.innerHTML =
+tickerText;
+
+}
+catch(error){
+
+console.error(error);
+
+document
+.getElementById("tickerContent")
+.innerHTML =
+
+"📢 Welcome To Decode SSB";
+
+}
+
+}
+</script>
+</body>
+</html>

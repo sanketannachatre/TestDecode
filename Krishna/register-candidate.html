@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Register Candidate - Decode SSB</title>
+
+<link rel="stylesheet" href="../css/admin.css">
+
+<style>
+
+.success-card{
+
+    display:none;
+
+    max-width:700px;
+
+    margin:30px auto;
+
+    background:#fff;
+
+    color:#333;
+
+    padding:35px;
+
+    border-radius:14px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+
+    text-align:center;
+
+    animation:fadeUp .3s ease;
+
+}
+
+.success-card h2{
+
+    color:#28a745;
+
+    margin-bottom:20px;
+
+}
+
+.candidate-id{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:var(--olive);
+
+    margin:20px 0;
+
+    letter-spacing:1px;
+
+}
+
+.action-btn{
+
+    display:flex;
+
+    gap:15px;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    margin-top:25px;
+
+}
+
+.action-btn button{
+
+    width:220px;
+
+}
+.candidate-id{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    margin:15px 0;
+
+}
+
+.action-btn{
+
+    margin-top:10px;
+
+}
+
+.action-btn button{
+
+    width:100%;
+
+    margin-top:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+<h1>Register Candidate</h1>
+
+<form id="candidateForm">
+<div class="form-group">
+
+<label>Batch No.</label>
+
+<input
+type="text"
+id="batchNo"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Full Name</label>
+
+<input
+type="text"
+id="name"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Contact Number</label>
+
+<input
+type="text"
+id="contact"
+maxlength="10"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Email ID</label>
+
+<input
+type="email"
+id="email"
+required>
+
+</div>
+
+<button
+type="submit"
+class="btn">
+
+Generate Candidate ID
+
+</button>
+
+</form>
+
+<div
+id="successCard"
+class="success-card">
+
+<h2>
+✓ Candidate Registered Successfully
+</h2>
+
+<div
+id="generatedId"
+class="candidate-id">
+</div>
+
+<div class="action-btn">
+
+<button
+class="btn"
+onclick="copyCandidateId()">
+
+Copy Candidate ID
+
+</button>
+
+<button
+class="btn"
+onclick="location.reload()">
+
+Register Another Candidate
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+<script src="../js/admin-common.js"></script>
+<script>
+
+/* ==========================
+   PAGE PROTECTION
+========================== */
+
+(async function(){
+
+    await requireAdminLogin();
+
+})();
+
+
+/* ==========================
+   CONTACT VALIDATION
+========================== */
+
+document
+.getElementById("contact")
+.addEventListener("input", function(){
+
+    this.value =
+    this.value.replace(/\D/g,'');
+
+});
+
+/* ==========================
+   SUBMIT
+========================== */
+
+document
+.getElementById("candidateForm")
+.addEventListener(
+"submit",
+async function(e){
+
+e.preventDefault();
+const registerButton =
+document.querySelector(
+"#candidateForm button[type='submit']"
+);
+
+if(
+!startButtonLoading(
+registerButton,
+"Registering..."
+)){
+    return;
+}
+const batchNo=
+    document
+    .getElementById("batchNo")
+    .value
+    .trim()
+const name =
+document
+.getElementById("name")
+.value
+.trim()
+.toUpperCase();
+
+const contact =
+document
+.getElementById("contact")
+.value
+.trim();
+
+const email =
+document
+.getElementById("email")
+.value
+.trim();
+
+if(name.length < 3){
+
+stopButtonLoading(
+registerButton
+);
+
+alert(
+"Name must contain at least 3 characters."
+);
+
+return;
+}
+
+if(contact.length !== 10){
+
+stopButtonLoading(
+registerButton
+);
+
+alert(
+"Contact Number must be exactly 10 digits."
+);
+
+return;
+
+    return;
+}
+
+const payload = {
+
+    action:
+    "registerCandidate",
+
+    batchNo:
+    batchNo,
+
+    name:
+    name,
+
+    contact:
+    contact,
+
+    email:
+    email
+
+};
+
+try{
+
+const result =
+await adminPost(payload);
+
+if(!result){
+
+    stopButtonLoading(
+    registerButton
+    );
+
+    return;
+
+}
+
+    if(result.success){
+        finishButtonLoading(
+registerButton,
+"Registered"
+);
+
+        document
+        .getElementById("candidateForm")
+        .style.display =
+        "none";
+
+        document
+        .getElementById("successCard")
+        .style.display =
+        "block";
+
+        document
+        .getElementById("generatedId")
+        .innerHTML =
+        result.candidateId;
+
+    }
+    else{
+
+stopButtonLoading(
+registerButton
+);
+
+alert(
+"Registration failed."
+);
+
+    }
+
+}
+catch(error){
+
+console.error(error);
+
+stopButtonLoading(
+registerButton
+);
+
+alert(
+"Unable to connect to server."
+);
+
+}
+
+});
+
+/* ==========================
+   COPY ID
+========================== */
+
+function copyCandidateId(){
+
+    const id =
+    document
+    .getElementById("generatedId")
+    .innerText;
+
+    navigator.clipboard
+    .writeText(id);
+
+    alert(
+    "Candidate ID copied."
+    );
+
+}
+
+</script>
+</body>
+</html>

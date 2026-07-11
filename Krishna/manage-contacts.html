@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/admin.css">
+
+<title>Manage Contacts - Decode SSB</title>
+
+<link rel="stylesheet" href="../css/admin.css">
+
+<style>
+
+.contact-card{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    margin-bottom:20px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.contact-card h3{
+
+    color:var(--olive);
+
+    margin-bottom:10px;
+
+}
+
+.contact-card p{
+
+    margin:6px 0;
+
+}
+
+.modal{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.5);
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999;
+
+}
+
+.modal-content{
+
+    width:90%;
+
+    max-width:500px;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+}
+
+.form-group{
+
+    margin-bottom:15px;
+
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:6px;
+
+    font-weight:600;
+
+}
+
+.form-group input{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+}
+
+.add-btn{
+
+    margin-bottom:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h1>Manage Contacts</h1>
+
+<button
+class="btn add-btn"
+onclick="openAddModal()">
+
+Add Contact Card
+
+</button>
+
+<div id="cardList">
+
+Loading...
+
+</div>
+
+</div>
+
+<div
+id="contactModal"
+class="modal">
+
+<div class="modal-content">
+
+<h2 id="modalTitle">
+
+Add Contact Card
+
+</h2>
+
+<div class="form-group">
+
+<label>Title</label>
+
+<input
+type="text"
+id="title">
+
+</div>
+
+<div class="form-group">
+
+<label>Value</label>
+
+<input
+type="text"
+id="value">
+
+</div>
+
+<div class="form-group">
+
+<label>Link</label>
+
+<input
+type="text"
+id="link">
+
+</div>
+
+<button
+class="btn"
+onclick="saveCard(this)">
+
+Save
+
+</button>
+
+<br><br>
+
+<button
+class="btn"
+onclick="closeModal()">
+
+Cancel
+
+</button>
+
+</div>
+
+</div>
+<script src="../js/admin-common.js"></script>
+<script>
+(async function(){
+
+    await requireAdminLogin();
+
+    await loadCards();
+
+})();
+let selectedRow = null;
+
+async function loadCards(){
+
+try{
+
+const cards =
+await adminGet(
+"getAllContactCards"
+);
+
+let html = "";
+
+cards.forEach(card => {
+
+html += `
+
+<div class="contact-card">
+
+<h3>
+
+${card.title}
+
+</h3>
+
+<p>
+
+<strong>Value:</strong>
+
+${card.value}
+
+</p>
+
+<p>
+
+<strong>Link:</strong>
+
+${card.link}
+
+</p>
+
+<p>
+
+<strong>Status:</strong>
+
+${card.active}
+
+</p>
+
+<button
+class="btn"
+onclick='openEditModal(${JSON.stringify(card)})'>
+
+Update Link
+
+</button>
+
+<button
+class="btn"
+style="margin-top:10px;"
+onclick='toggleCard(this,${card.rowNumber})'>
+
+${card.active === "YES"
+? "Disable"
+: "Enable"}
+
+</button>
+
+<button
+class="btn"
+style="margin-top:10px;"
+onclick='deleteCard(this,${card.rowNumber})'>
+
+Delete
+
+</button>
+
+</div>
+
+`;
+
+});
+
+document
+.getElementById("cardList")
+.innerHTML =
+html;
+
+}
+catch(error){
+
+console.error(error);
+
+}
+
+}
+async function toggleCard(button,rowNumber){
+
+if(
+!startButtonLoading(
+button,
+"Updating..."
+)){
+    return;
+}
+
+try{
+
+const result =
+await adminPost({
+
+action:
+"toggleContactCard",
+
+rowNumber:
+rowNumber
+
+});
+
+if(!result){
+
+stopButtonLoading(
+button
+);
+
+return;
+
+}
+
+if(result.success){
+
+finishButtonLoading(
+button,
+"Updated"
+);
+
+loadCards();
+
+}
+else{
+
+stopButtonLoading(
+button
+);
+
+alert(
+result.message ||
+"Unable to update."
+);
+
+}
+
+}
+catch(error){
+
+console.error(error);
+
+stopButtonLoading(
+button
+);
+
+alert(
+"Server Error"
+);
+
+}
+
+}
+function openAddModal(){
+
+selectedRow = null;
+
+document
+.getElementById("modalTitle")
+.innerText =
+
+"Add Contact Card";
+
+document
+.getElementById("title")
+.value = "";
+
+document
+.getElementById("value")
+.value = "";
+
+document
+.getElementById("link")
+.value = "";
+
+stopButtonLoading(
+document.querySelector(
+"#contactModal .btn"
+)
+);
+
+document
+.getElementById("contactModal")
+.style.display =
+
+"flex";
+
+}
+
+function openEditModal(card){
+
+selectedRow =
+card.rowNumber;
+
+document
+.getElementById("modalTitle")
+.innerText =
+
+"Update Contact Card";
+
+document
+.getElementById("title")
+.value =
+card.title;
+
+document
+.getElementById("value")
+.value =
+card.value;
+
+document
+.getElementById("link")
+.value =
+card.link;
+
+stopButtonLoading(
+document.querySelector(
+"#contactModal .btn"
+)
+);
+
+document
+.getElementById("contactModal")
+.style.display =
+
+"flex";
+
+}
+
+function closeModal(){
+
+stopButtonLoading(
+document.querySelector(
+"#contactModal .btn"
+)
+);
+
+document
+.getElementById("contactModal")
+.style.display =
+"none";
+
+}
+
+async function saveCard(button){
+
+if(
+!startButtonLoading(
+button,
+"Saving..."
+)){
+    return;
+}
+
+const title =
+document
+.getElementById("title")
+.value
+.trim();
+
+const value =
+document
+.getElementById("value")
+.value
+.trim();
+
+const link =
+document
+.getElementById("link")
+.value
+.trim();
+
+if(
+
+!title ||
+
+!value ||
+
+!link
+
+){
+
+stopButtonLoading(
+button
+);
+
+alert(
+"Please fill all fields."
+);
+
+return;
+
+}
+
+const payload = {
+
+action:
+"saveContactCard",
+
+rowNumber:
+selectedRow,
+
+title:
+document
+.getElementById("title")
+.value
+.trim(),
+
+value:
+document
+.getElementById("value")
+.value
+.trim(),
+
+link:
+document
+.getElementById("link")
+.value
+.trim()
+
+};
+
+try{
+
+const result =
+await adminPost(payload);
+
+if(!result){
+
+    stopButtonLoading(
+    button
+    );
+
+    return;
+
+}
+
+if(result.success){
+
+finishButtonLoading(
+button,
+"Saved"
+);
+
+closeModal();
+
+loadCards();
+
+}
+else{
+
+stopButtonLoading(
+button
+);
+
+alert(
+result.message
+);
+
+}
+
+}
+catch(error){
+
+console.error(error);
+
+stopButtonLoading(
+button
+);
+
+alert(
+"Server Error"
+);
+
+}
+
+}
+async function deleteCard(button,rowNumber){
+
+const confirmDelete =
+confirm(
+"Delete this contact card?"
+);
+
+if(!confirmDelete){
+
+return;
+
+}
+
+if(
+!startButtonLoading(
+button,
+"Deleting..."
+)){
+    return;
+}
+
+try{
+
+const result =
+await adminPost({
+
+action:
+"deleteContactCard",
+
+rowNumber:
+rowNumber
+
+});
+
+if(!result){
+
+stopButtonLoading(
+button
+);
+
+return;
+
+}
+
+if(result.success){
+
+finishButtonLoading(
+button,
+"Deleted"
+);
+
+loadCards();
+
+}
+else{
+
+stopButtonLoading(
+button
+);
+
+alert(
+result.message ||
+"Unable to delete."
+);
+
+}
+
+}
+catch(error){
+
+console.error(error);
+
+stopButtonLoading(
+button
+);
+
+alert(
+"Server Error"
+);
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

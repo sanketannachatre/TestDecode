@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Decode SSB Admin Dashboard</title>
+
+<link rel="stylesheet" href="../css/admin.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h1>DECODE SSB ADMIN</h1>
+
+<div class="cards">
+
+<a
+href="register-candidate.html"
+class="card">
+
+Register Candidate
+
+</a>
+
+<a
+href="schedule-mocks.html"
+class="card">
+
+Schedule Mocks
+
+</a>
+
+<a
+href="view-enrollments.html"
+class="card">
+
+View Enrollments
+
+</a>
+
+<a
+href="manage-updates.html"
+class="card">
+
+Manage Updates
+
+</a>
+
+<a
+href="manage-psych.html"
+class="card">
+
+Manage Psych
+
+</a>
+
+<a
+href="manage-contacts.html"
+class="card">
+
+Manage Contacts
+
+</a>
+
+</div>
+
+<div class="logout">
+
+<button
+class="btn"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+<script src="../js/admin-common.js"></script>
+
+<script>
+
+/* ===========================
+   CHECK LOGIN
+=========================== */
+(async function(){
+
+    await requireAdminLogin();
+
+})();
+
+</script>
+</body>
+</html>

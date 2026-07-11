@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Psych Practice</title>
+
+<link
+rel="stylesheet"
+href="css/style.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI",sans-serif;
+    background:#f4f3ed;
+    min-height:100vh;
+}
+
+.page-title{
+    text-align:center;
+    margin:20px 0;
+    color:#4B5320;
+    font-size:2.8rem;
+    font-weight:700;
+}
+
+.info-box{
+    background:white;
+    padding:24px;
+    border-radius:14px;
+    max-width:900px;
+    margin:0 auto 25px auto;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+    text-align:center;
+}
+
+.info-box p{
+    font-size:1rem;
+    line-height:1.7;
+}
+
+.psych-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    max-width:1180px;
+    margin:20px auto 40px auto;
+    padding:15px;
+}
+
+.psych-card{
+    background:white;
+    border-radius:14px;
+    padding:30px;
+    min-height:260px;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    transition:.3s;
+}
+
+.psych-card:hover{
+    transform:translateY(-5px);
+}
+
+.psych-card h2{
+    color:#4B5320;
+    font-size:2rem;
+    margin:0;
+}
+
+.psych-card h4{
+    margin:10px 0 20px;
+    color:#666;
+    font-weight:500;
+    font-size:1rem;
+}
+
+.psych-card p{
+    line-height:1.7;
+    margin:10px 0 25px;
+    flex-grow:1;
+    font-size:.95rem;
+    color:#555;
+}
+
+.btn{
+    display:block;
+    width:100%;
+    background:#4B5320;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:8px;
+    font-size:.95rem;
+    font-weight:600;
+    transition:.3s;
+    border:none;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#D4AF37;
+    color:black;
+}
+
+@media(max-width:1200px){
+
+    .psych-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:768px){
+
+    .page-title{
+        font-size:2rem;
+        padding:0 12px;
+    }
+
+    .info-box{
+        margin:0 12px 20px;
+        padding:18px;
+    }
+
+    .info-box p{
+        font-size:.95rem;
+    }
+
+    .psych-grid{
+        grid-template-columns:1fr;
+        gap:18px;
+        padding:12px;
+    }
+
+    .psych-card{
+        min-height:auto;
+        padding:22px;
+    }
+
+    .psych-card h2{
+        font-size:1.8rem;
+    }
+
+    .psych-card h4{
+        font-size:.95rem;
+    }
+
+    .psych-card p{
+        font-size:.9rem;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1 class="page-title">
+
+Psychology Practice Module
+
+</h1>
+
+<div class="info-box">
+
+    <p>
+
+    These tests are designed to simulate actual SSB psychological assessments.
+    Please choose among the tests you want to take up.
+
+    </p>
+
+</div>
+
+<div class="psych-grid">
+
+    <div class="psych-card">
+
+        <h2>TAT</h2>
+
+        <h4>
+
+        Thematic Apperception Test
+
+        </h4>
+
+        <p>
+
+        Practice with most relevant pictures under actual test conditions.
+
+        </p>
+
+        <a
+        href="tat.html"
+        class="btn">
+
+        Start Practice
+
+        </a>
+
+    </div>
+
+    <div class="psych-card">
+
+        <h2>WAT</h2>
+
+        <h4>
+
+        Word Association Test
+
+        </h4>
+
+        <p>
+
+        Practice generating meaningful responses to stimulus words under timed conditions.
+
+        </p>
+
+        <a
+        href="wat.html"
+        class="btn">
+
+        Start Practice
+
+        </a>
+
+    </div>
+
+    <div class="psych-card">
+
+        <h2>SRT</h2>
+
+        <h4>
+
+        Situation Reaction Test
+
+        </h4>
+
+        <p>
+
+        Practice responding quickly and effectively to real-life situations.
+
+        </p>
+
+        <a
+        href="srt.html"
+        class="btn">
+
+        Start Practice
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
